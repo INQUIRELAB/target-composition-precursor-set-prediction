@@ -1,0 +1,3078 @@
+{
+  "status": "complete",
+  "created_utc": "2026-11-02T11:05:26.805+00:00",
+  "manifest_path": "/home/arash/recipe/artifacts/time_verified_canonical/vocabulary/vocabulary_manifest.json",
+  "code": {
+    "path": "research_strengthening/scripts/fit_train_only_vocabulary.py",
+    "sha256": "cefefc627cfe42d8093932eae96a07f8b3c0ed0e2e9cfb73587aa213a0b2d1f3"
+  },
+  "fit": {
+    "train_path": "artifacts/time_verified_canonical/train.parquet",
+    "train_sha256": "dd4ecc9a959050aa6ef86563b547f9bf00ac4dfa259bcd2ae3e8173d5bdef37a",
+    "train_reactions": 38265,
+    "unit": "training reaction (key counted once per reaction)",
+    "ranking_rule": "descending training-reaction frequency (each composition key counted once per reaction), ties broken by ascending lexicographic composition key",
+    "primary_k": 150,
+    "labels_frozen_utc": "2026-11-02T11:05:24.919+00:00",
+    "evaluation_splits_read_utc": "2026-11-02T11:05:24.968+00:00"
+  },
+  "inputs": {
+    "train": {
+      "path": "artifacts/time_verified_canonical/train.parquet",
+      "sha256": "dd4ecc9a959050aa6ef86563b547f9bf00ac4dfa259bcd2ae3e8173d5bdef37a",
+      "rows": 38265,
+      "role": "fit"
+    },
+    "validation": {
+      "path": "artifacts/time_verified_canonical/validation.parquet",
+      "sha256": "4be2942393a4b0619e2e4cb5950a96fad0844a75ed825a009157ab1a9a7dc9c7",
+      "rows": 2257,
+      "role": "coverage only (after freeze)"
+    },
+    "test": {
+      "path": "artifacts/time_verified_canonical/test.parquet",
+      "sha256": "e30327db79edfd229e7d5d5df3af1fe5eb372a6d690d60c40a17d90bafe1f2b2",
+      "rows": 6068,
+      "role": "coverage only (after freeze)"
+    }
+  },
+  "outputs": {
+    "labels": {
+      "path": "artifacts/time_verified_canonical/vocabulary/labels_k150.json",
+      "sha256": "ee62cb99d7e33205263a23b42f9340cf2b37e4155dca8281ba29fee75f094bcf",
+      "k": 150
+    }
+  },
+  "curve_ks": [
+    50,
+    100,
+    150,
+    300,
+    500
+  ],
+  "curve_note": "descriptive coverage from the train-only ranking; no alternative vocabulary files written",
+  "train_ranking_beyond_k": [
+    {
+      "index": 150,
+      "composition_key": "C:1|Si:1",
+      "reduced_formula": "SiC",
+      "train_reaction_frequency": 108
+    },
+    {
+      "index": 151,
+      "composition_key": "Ca:1|Cl:2",
+      "reduced_formula": "CaCl2",
+      "train_reaction_frequency": 106
+    },
+    {
+      "index": 152,
+      "composition_key": "F:2|Sr:1",
+      "reduced_formula": "SrF2",
+      "train_reaction_frequency": 106
+    },
+    {
+      "index": 153,
+      "composition_key": "O:3|V:2",
+      "reduced_formula": "V2O3",
+      "train_reaction_frequency": 106
+    },
+    {
+      "index": 154,
+      "composition_key": "H:3|O:4|P:1",
+      "reduced_formula": "PH3O4",
+      "train_reaction_frequency": 101
+    },
+    {
+      "index": 155,
+      "composition_key": "S:1|Zn:1",
+      "reduced_formula": "ZnS",
+      "train_reaction_frequency": 101
+    },
+    {
+      "index": 156,
+      "composition_key": "C:4|H:14|Mn:1|O:8",
+      "reduced_formula": "MnH14C4O8",
+      "train_reaction_frequency": 100
+    },
+    {
+      "index": 157,
+      "composition_key": "Cl:1|H:4|N:1",
+      "reduced_formula": "H4NCl",
+      "train_reaction_frequency": 98
+    },
+    {
+      "index": 158,
+      "composition_key": "F:3|Y:1",
+      "reduced_formula": "YF3",
+      "train_reaction_frequency": 98
+    },
+    {
+      "index": 159,
+      "composition_key": "Cl:1|Li:1",
+      "reduced_formula": "LiCl",
+      "train_reaction_frequency": 97
+    },
+    {
+      "index": 160,
+      "composition_key": "O:4|Pb:3",
+      "reduced_formula": "Pb3O4",
+      "train_reaction_frequency": 96
+    },
+    {
+      "index": 161,
+      "composition_key": "Cu:2|O:1",
+      "reduced_formula": "Cu2O",
+      "train_reaction_frequency": 94
+    },
+    {
+      "index": 162,
+      "composition_key": "K:1",
+      "reduced_formula": "K",
+      "train_reaction_frequency": 94
+    },
+    {
+      "index": 163,
+      "composition_key": "Re:1",
+      "reduced_formula": "Re",
+      "train_reaction_frequency": 91
+    },
+    {
+      "index": 164,
+      "composition_key": "F:3|Yb:1",
+      "reduced_formula": "YbF3",
+      "train_reaction_frequency": 90
+    },
+    {
+      "index": 165,
+      "composition_key": "H:1",
+      "reduced_formula": "H",
+      "train_reaction_frequency": 88
+    },
+    {
+      "index": 166,
+      "composition_key": "F:2|Pb:1",
+      "reduced_formula": "PbF2",
+      "train_reaction_frequency": 87
+    },
+    {
+      "index": 167,
+      "composition_key": "O:3|Tb:2",
+      "reduced_formula": "Tb2O3",
+      "train_reaction_frequency": 87
+    },
+    {
+      "index": 168,
+      "composition_key": "C:1|Co:1|O:3",
+      "reduced_formula": "CoCO3",
+      "train_reaction_frequency": 86
+    },
+    {
+      "index": 169,
+      "composition_key": "Lu:1",
+      "reduced_formula": "Lu",
+      "train_reaction_frequency": 84
+    },
+    {
+      "index": 170,
+      "composition_key": "Ag:1|N:1|O:3",
+      "reduced_formula": "AgNO3",
+      "train_reaction_frequency": 82
+    },
+    {
+      "index": 171,
+      "composition_key": "Fe:3|O:4",
+      "reduced_formula": "Fe3O4",
+      "train_reaction_frequency": 81
+    },
+    {
+      "index": 172,
+      "composition_key": "Li:2|S:1",
+      "reduced_formula": "Li2S",
+      "train_reaction_frequency": 80
+    },
+    {
+      "index": 173,
+      "composition_key": "Na:2|O:1",
+      "reduced_formula": "Na2O",
+      "train_reaction_frequency": 80
+    },
+    {
+      "index": 174,
+      "composition_key": "Ba:1|N:2|O:6",
+      "reduced_formula": "BaN2O6",
+      "train_reaction_frequency": 79
+    },
+    {
+      "index": 175,
+      "composition_key": "F:2|Mg:1",
+      "reduced_formula": "MgF2",
+      "train_reaction_frequency": 79
+    },
+    {
+      "index": 176,
+      "composition_key": "Sc:1",
+      "reduced_formula": "Sc",
+      "train_reaction_frequency": 79
+    },
+    {
+      "index": 177,
+      "composition_key": "Ba:1|Cl:2",
+      "reduced_formula": "BaCl2",
+      "train_reaction_frequency": 78
+    },
+    {
+      "index": 178,
+      "composition_key": "Er:1|F:3",
+      "reduced_formula": "ErF3",
+      "train_reaction_frequency": 77
+    },
+    {
+      "index": 179,
+      "composition_key": "H:3|N:1",
+      "reduced_formula": "H3N",
+      "train_reaction_frequency": 77
+    },
+    {
+      "index": 180,
+      "composition_key": "Al:1|F:3",
+      "reduced_formula": "AlF3",
+      "train_reaction_frequency": 75
+    },
+    {
+      "index": 181,
+      "composition_key": "Li:3|N:1",
+      "reduced_formula": "Li3N",
+      "train_reaction_frequency": 75
+    },
+    {
+      "index": 182,
+      "composition_key": "Os:1",
+      "reduced_formula": "Os",
+      "train_reaction_frequency": 75
+    },
+    {
+      "index": 183,
+      "composition_key": "Ba:1|O:2",
+      "reduced_formula": "BaO2",
+      "train_reaction_frequency": 74
+    },
+    {
+      "index": 184,
+      "composition_key": "Cl:1|Cs:1",
+      "reduced_formula": "CsCl",
+      "train_reaction_frequency": 74
+    },
+    {
+      "index": 185,
+      "composition_key": "Fe:1|H:18|N:3|O:18",
+      "reduced_formula": "FeH18N3O18",
+      "train_reaction_frequency": 74
+    },
+    {
+      "index": 186,
+      "composition_key": "H:2|Mg:1",
+      "reduced_formula": "MgH2",
+      "train_reaction_frequency": 74
+    },
+    {
+      "index": 187,
+      "composition_key": "K:1|N:1|O:3",
+      "reduced_formula": "KNO3",
+      "train_reaction_frequency": 73
+    },
+    {
+      "index": 188,
+      "composition_key": "N:1|Na:1|O:3",
+      "reduced_formula": "NaNO3",
+      "train_reaction_frequency": 72
+    },
+    {
+      "index": 189,
+      "composition_key": "Be:1",
+      "reduced_formula": "Be",
+      "train_reaction_frequency": 71
+    },
+    {
+      "index": 190,
+      "composition_key": "H:1|Li:1",
+      "reduced_formula": "LiH",
+      "train_reaction_frequency": 71
+    },
+    {
+      "index": 191,
+      "composition_key": "Na:2|O:4|S:1",
+      "reduced_formula": "Na2SO4",
+      "train_reaction_frequency": 71
+    },
+    {
+      "index": 192,
+      "composition_key": "N:1",
+      "reduced_formula": "N",
+      "train_reaction_frequency": 70
+    },
+    {
+      "index": 193,
+      "composition_key": "Co:1|H:12|N:2|O:12",
+      "reduced_formula": "CoH12N2O12",
+      "train_reaction_frequency": 68
+    },
+    {
+      "index": 194,
+      "composition_key": "Tl:1",
+      "reduced_formula": "Tl",
+      "train_reaction_frequency": 68
+    },
+    {
+      "index": 195,
+      "composition_key": "Ba:1|S:1",
+      "reduced_formula": "BaS",
+      "train_reaction_frequency": 66
+    },
+    {
+      "index": 196,
+      "composition_key": "Eu:1|F:3",
+      "reduced_formula": "EuF3",
+      "train_reaction_frequency": 66
+    },
+    {
+      "index": 197,
+      "composition_key": "O:3|Rh:2",
+      "reduced_formula": "Rh2O3",
+      "train_reaction_frequency": 66
+    },
+    {
+      "index": 198,
+      "composition_key": "H:2|Mg:1|O:2",
+      "reduced_formula": "MgH2O2",
+      "train_reaction_frequency": 65
+    },
+    {
+      "index": 199,
+      "composition_key": "Tm:1",
+      "reduced_formula": "Tm",
+      "train_reaction_frequency": 65
+    },
+    {
+      "index": 200,
+      "composition_key": "Ce:1|H:12|N:3|O:15",
+      "reduced_formula": "CeH12N3O15",
+      "train_reaction_frequency": 63
+    },
+    {
+      "index": 201,
+      "composition_key": "F:3|La:1",
+      "reduced_formula": "LaF3",
+      "train_reaction_frequency": 63
+    },
+    {
+      "index": 202,
+      "composition_key": "H:32|Mo:7|N:6|O:28",
+      "reduced_formula": "Mo7H32N6O28",
+      "train_reaction_frequency": 63
+    },
+    {
+      "index": 203,
+      "composition_key": "Ir:1|O:2",
+      "reduced_formula": "IrO2",
+      "train_reaction_frequency": 63
+    },
+    {
+      "index": 204,
+      "composition_key": "O:2|U:1",
+      "reduced_formula": "UO2",
+      "train_reaction_frequency": 62
+    },
+    {
+      "index": 205,
+      "composition_key": "Fe:1|O:1",
+      "reduced_formula": "FeO",
+      "train_reaction_frequency": 61
+    },
+    {
+      "index": 206,
+      "composition_key": "O:8|U:3",
+      "reduced_formula": "U3O8",
+      "train_reaction_frequency": 60
+    },
+    {
+      "index": 207,
+      "composition_key": "C:4|H:14|Ni:1|O:8",
+      "reduced_formula": "NiH14C4O8",
+      "train_reaction_frequency": 59
+    },
+    {
+      "index": 208,
+      "composition_key": "H:12|La:1|N:3|O:15",
+      "reduced_formula": "LaH12N3O15",
+      "train_reaction_frequency": 59
+    },
+    {
+      "index": 209,
+      "composition_key": "H:2|Ni:1|O:2",
+      "reduced_formula": "NiH2O2",
+      "train_reaction_frequency": 59
+    },
+    {
+      "index": 210,
+      "composition_key": "H:3|La:1|O:3",
+      "reduced_formula": "LaH3O3",
+      "train_reaction_frequency": 59
+    },
+    {
+      "index": 211,
+      "composition_key": "P:2|S:5",
+      "reduced_formula": "P2S5",
+      "train_reaction_frequency": 59
+    },
+    {
+      "index": 212,
+      "composition_key": "Al:1|H:18|N:3|O:18",
+      "reduced_formula": "AlH18N3O18",
+      "train_reaction_frequency": 58
+    },
+    {
+      "index": 213,
+      "composition_key": "Cl:2|Sr:1",
+      "reduced_formula": "SrCl2",
+      "train_reaction_frequency": 58
+    },
+    {
+      "index": 214,
+      "composition_key": "F:1|H:4|N:1",
+      "reduced_formula": "H4NF",
+      "train_reaction_frequency": 58
+    },
+    {
+      "index": 215,
+      "composition_key": "F:3|Gd:1",
+      "reduced_formula": "GdF3",
+      "train_reaction_frequency": 56
+    },
+    {
+      "index": 216,
+      "composition_key": "H:12|Mg:1|N:2|O:12",
+      "reduced_formula": "MgH12N2O12",
+      "train_reaction_frequency": 56
+    },
+    {
+      "index": 217,
+      "composition_key": "H:12|N:2|Ni:1|O:12",
+      "reduced_formula": "NiH12N2O12",
+      "train_reaction_frequency": 56
+    },
+    {
+      "index": 218,
+      "composition_key": "As:1|Fe:1",
+      "reduced_formula": "FeAs",
+      "train_reaction_frequency": 55
+    },
+    {
+      "index": 219,
+      "composition_key": "Cu:2|S:1",
+      "reduced_formula": "Cu2S",
+      "train_reaction_frequency": 54
+    },
+    {
+      "index": 220,
+      "composition_key": "C:1|Ti:1",
+      "reduced_formula": "TiC",
+      "train_reaction_frequency": 51
+    },
+    {
+      "index": 221,
+      "composition_key": "O:2|V:1",
+      "reduced_formula": "VO2",
+      "train_reaction_frequency": 51
+    },
+    {
+      "index": 222,
+      "composition_key": "Bi:2|S:3",
+      "reduced_formula": "Bi2S3",
+      "train_reaction_frequency": 50
+    },
+    {
+      "index": 223,
+      "composition_key": "H:2|O:1",
+      "reduced_formula": "H2O",
+      "train_reaction_frequency": 50
+    },
+    {
+      "index": 224,
+      "composition_key": "Mn:1|N:2|O:6",
+      "reduced_formula": "MnN2O6",
+      "train_reaction_frequency": 50
+    },
+    {
+      "index": 225,
+      "composition_key": "O:2|Se:1",
+      "reduced_formula": "SeO2",
+      "train_reaction_frequency": 50
+    },
+    {
+      "index": 226,
+      "composition_key": "O:3|Sr:1|Ti:1",
+      "reduced_formula": "SrTiO3",
+      "train_reaction_frequency": 50
+    },
+    {
+      "index": 227,
+      "composition_key": "C:2|H:7|Li:1|O:4",
+      "reduced_formula": "LiH7C2O4",
+      "train_reaction_frequency": 49
+    },
+    {
+      "index": 228,
+      "composition_key": "H:2|O:3|Si:1",
+      "reduced_formula": "SiH2O3",
+      "train_reaction_frequency": 49
+    },
+    {
+      "index": 229,
+      "composition_key": "B:4|C:1",
+      "reduced_formula": "B4C",
+      "train_reaction_frequency": 48
+    },
+    {
+      "index": 230,
+      "composition_key": "C:1|Ni:1|O:3",
+      "reduced_formula": "NiCO3",
+      "train_reaction_frequency": 48
+    },
+    {
+      "index": 231,
+      "composition_key": "H:1|Na:1",
+      "reduced_formula": "NaH",
+      "train_reaction_frequency": 47
+    },
+    {
+      "index": 232,
+      "composition_key": "Ga:2|S:3",
+      "reduced_formula": "Ga2S3",
+      "train_reaction_frequency": 46
+    },
+    {
+      "index": 233,
+      "composition_key": "Na:1|O:1",
+      "reduced_formula": "NaO",
+      "train_reaction_frequency": 46
+    },
+    {
+      "index": 234,
+      "composition_key": "O:2|Sr:1",
+      "reduced_formula": "SrO2",
+      "train_reaction_frequency": 46
+    },
+    {
+      "index": 235,
+      "composition_key": "B:1|H:4|Li:1",
+      "reduced_formula": "LiBH4",
+      "train_reaction_frequency": 45
+    },
+    {
+      "index": 236,
+      "composition_key": "F:3|Nd:1",
+      "reduced_formula": "NdF3",
+      "train_reaction_frequency": 45
+    },
+    {
+      "index": 237,
+      "composition_key": "Li:3|O:4|P:1",
+      "reduced_formula": "Li3PO4",
+      "train_reaction_frequency": 45
+    },
+    {
+      "index": 238,
+      "composition_key": "Mo:1|O:2",
+      "reduced_formula": "MoO2",
+      "train_reaction_frequency": 45
+    },
+    {
+      "index": 239,
+      "composition_key": "Th:1",
+      "reduced_formula": "Th",
+      "train_reaction_frequency": 45
+    },
+    {
+      "index": 240,
+      "composition_key": "I:1",
+      "reduced_formula": "I",
+      "train_reaction_frequency": 44
+    },
+    {
+      "index": 241,
+      "composition_key": "B:1|H:4|Na:1",
+      "reduced_formula": "NaBH4",
+      "train_reaction_frequency": 43
+    },
+    {
+      "index": 242,
+      "composition_key": "Ca:1|H:2",
+      "reduced_formula": "CaH2",
+      "train_reaction_frequency": 43
+    },
+    {
+      "index": 243,
+      "composition_key": "Ca:1|H:2|O:2",
+      "reduced_formula": "CaH2O2",
+      "train_reaction_frequency": 43
+    },
+    {
+      "index": 244,
+      "composition_key": "O:2|Th:1",
+      "reduced_formula": "ThO2",
+      "train_reaction_frequency": 43
+    },
+    {
+      "index": 245,
+      "composition_key": "C:4|Co:1|H:14|O:8",
+      "reduced_formula": "CoH14C4O8",
+      "train_reaction_frequency": 42
+    },
+    {
+      "index": 246,
+      "composition_key": "Ce:1|F:3",
+      "reduced_formula": "CeF3",
+      "train_reaction_frequency": 42
+    },
+    {
+      "index": 247,
+      "composition_key": "O:3|Re:1",
+      "reduced_formula": "ReO3",
+      "train_reaction_frequency": 42
+    },
+    {
+      "index": 248,
+      "composition_key": "Br:1|Cs:1",
+      "reduced_formula": "CsBr",
+      "train_reaction_frequency": 41
+    },
+    {
+      "index": 249,
+      "composition_key": "Ca:1|H:1|O:4|P:1",
+      "reduced_formula": "CaPHO4",
+      "train_reaction_frequency": 41
+    },
+    {
+      "index": 250,
+      "composition_key": "Cl:2|H:12|O:6|Sr:1",
+      "reduced_formula": "SrH12Cl2O6",
+      "train_reaction_frequency": 41
+    },
+    {
+      "index": 251,
+      "composition_key": "F:2|H:5|N:1",
+      "reduced_formula": "H5NF2",
+      "train_reaction_frequency": 41
+    },
+    {
+      "index": 252,
+      "composition_key": "F:3|Pr:1",
+      "reduced_formula": "PrF3",
+      "train_reaction_frequency": 41
+    },
+    {
+      "index": 253,
+      "composition_key": "Be:1|O:1",
+      "reduced_formula": "BeO",
+      "train_reaction_frequency": 40
+    },
+    {
+      "index": 254,
+      "composition_key": "F:2|Fe:1",
+      "reduced_formula": "FeF2",
+      "train_reaction_frequency": 39
+    },
+    {
+      "index": 255,
+      "composition_key": "S:1|Sr:1",
+      "reduced_formula": "SrS",
+      "train_reaction_frequency": 39
+    },
+    {
+      "index": 256,
+      "composition_key": "Ce:2|O:3",
+      "reduced_formula": "Ce2O3",
+      "train_reaction_frequency": 38
+    },
+    {
+      "index": 257,
+      "composition_key": "La:2|S:3",
+      "reduced_formula": "La2S3",
+      "train_reaction_frequency": 38
+    },
+    {
+      "index": 258,
+      "composition_key": "O:2|Pb:1",
+      "reduced_formula": "PbO2",
+      "train_reaction_frequency": 38
+    },
+    {
+      "index": 259,
+      "composition_key": "Ba:1|Se:1",
+      "reduced_formula": "BaSe",
+      "train_reaction_frequency": 37
+    },
+    {
+      "index": 260,
+      "composition_key": "Bi:1|H:10|N:3|O:14",
+      "reduced_formula": "BiH10N3O14",
+      "train_reaction_frequency": 37
+    },
+    {
+      "index": 261,
+      "composition_key": "C:1|H:1|Na:1|O:3",
+      "reduced_formula": "NaHCO3",
+      "train_reaction_frequency": 37
+    },
+    {
+      "index": 262,
+      "composition_key": "B:1|Fe:1",
+      "reduced_formula": "FeB",
+      "train_reaction_frequency": 36
+    },
+    {
+      "index": 263,
+      "composition_key": "Ca:1|H:8|N:2|O:10",
+      "reduced_formula": "CaH8N2O10",
+      "train_reaction_frequency": 36
+    },
+    {
+      "index": 264,
+      "composition_key": "Cs:1|N:1|O:3",
+      "reduced_formula": "CsNO3",
+      "train_reaction_frequency": 36
+    },
+    {
+      "index": 265,
+      "composition_key": "H:2|Li:1|O:4|P:1",
+      "reduced_formula": "LiPH2O4",
+      "train_reaction_frequency": 36
+    },
+    {
+      "index": 266,
+      "composition_key": "Rb:1",
+      "reduced_formula": "Rb",
+      "train_reaction_frequency": 36
+    },
+    {
+      "index": 267,
+      "composition_key": "C:1|O:3|Pb:1",
+      "reduced_formula": "PbCO3",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 268,
+      "composition_key": "Ca:3|N:2",
+      "reduced_formula": "Ca3N2",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 269,
+      "composition_key": "Cl:2|Cu:1",
+      "reduced_formula": "CuCl2",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 270,
+      "composition_key": "Cl:2|Mn:1",
+      "reduced_formula": "MnCl2",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 271,
+      "composition_key": "Cs:1",
+      "reduced_formula": "Cs",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 272,
+      "composition_key": "F:3|Tb:1",
+      "reduced_formula": "TbF3",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 273,
+      "composition_key": "F:3|Tm:1",
+      "reduced_formula": "TmF3",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 274,
+      "composition_key": "Na:1|O:3|P:1",
+      "reduced_formula": "NaPO3",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 275,
+      "composition_key": "O:2|Os:1",
+      "reduced_formula": "OsO2",
+      "train_reaction_frequency": 35
+    },
+    {
+      "index": 276,
+      "composition_key": "Al:1|N:3|O:9",
+      "reduced_formula": "AlN3O9",
+      "train_reaction_frequency": 34
+    },
+    {
+      "index": 277,
+      "composition_key": "Ba:2|C:1|O:3",
+      "reduced_formula": "Ba2CO3",
+      "train_reaction_frequency": 34
+    },
+    {
+      "index": 278,
+      "composition_key": "Cr:1|H:18|N:3|O:18",
+      "reduced_formula": "CrH18N3O18",
+      "train_reaction_frequency": 34
+    },
+    {
+      "index": 279,
+      "composition_key": "Fe:1|N:3|O:9",
+      "reduced_formula": "FeN3O9",
+      "train_reaction_frequency": 34
+    },
+    {
+      "index": 280,
+      "composition_key": "H:1|K:1|O:1",
+      "reduced_formula": "KHO",
+      "train_reaction_frequency": 34
+    },
+    {
+      "index": 281,
+      "composition_key": "H:2|O:4|W:1",
+      "reduced_formula": "H2WO4",
+      "train_reaction_frequency": 34
+    },
+    {
+      "index": 282,
+      "composition_key": "B:1|N:1",
+      "reduced_formula": "BN",
+      "train_reaction_frequency": 33
+    },
+    {
+      "index": 283,
+      "composition_key": "C:1|Cd:1|O:3",
+      "reduced_formula": "CdCO3",
+      "train_reaction_frequency": 33
+    },
+    {
+      "index": 284,
+      "composition_key": "C:1|Na:1|O:3",
+      "reduced_formula": "NaCO3",
+      "train_reaction_frequency": 33
+    },
+    {
+      "index": 285,
+      "composition_key": "Cl:2|Pb:1",
+      "reduced_formula": "PbCl2",
+      "train_reaction_frequency": 33
+    },
+    {
+      "index": 286,
+      "composition_key": "H:1|N:1|O:3",
+      "reduced_formula": "HNO3",
+      "train_reaction_frequency": 33
+    },
+    {
+      "index": 287,
+      "composition_key": "C:1|Li:1|O:3",
+      "reduced_formula": "LiCO3",
+      "train_reaction_frequency": 32
+    },
+    {
+      "index": 288,
+      "composition_key": "F:2|Zn:1",
+      "reduced_formula": "ZnF2",
+      "train_reaction_frequency": 32
+    },
+    {
+      "index": 289,
+      "composition_key": "Ni:2|O:3",
+      "reduced_formula": "Ni2O3",
+      "train_reaction_frequency": 32
+    },
+    {
+      "index": 290,
+      "composition_key": "O:3|Ti:2",
+      "reduced_formula": "Ti2O3",
+      "train_reaction_frequency": 32
+    },
+    {
+      "index": 291,
+      "composition_key": "Ba:1|Cl:2|H:4|O:2",
+      "reduced_formula": "BaH4Cl2O2",
+      "train_reaction_frequency": 31
+    },
+    {
+      "index": 292,
+      "composition_key": "H:2|Li:1|N:1",
+      "reduced_formula": "LiH2N",
+      "train_reaction_frequency": 31
+    },
+    {
+      "index": 293,
+      "composition_key": "H:2|Na:1|O:4|P:1",
+      "reduced_formula": "NaPH2O4",
+      "train_reaction_frequency": 31
+    },
+    {
+      "index": 294,
+      "composition_key": "O:1|Pd:1",
+      "reduced_formula": "PdO",
+      "train_reaction_frequency": 31
+    },
+    {
+      "index": 295,
+      "composition_key": "Ca:1|O:4|S:1",
+      "reduced_formula": "CaSO4",
+      "train_reaction_frequency": 30
+    },
+    {
+      "index": 296,
+      "composition_key": "Fe:3|P:1",
+      "reduced_formula": "Fe3P",
+      "train_reaction_frequency": 30
+    },
+    {
+      "index": 297,
+      "composition_key": "H:2|K:1|O:4|P:1",
+      "reduced_formula": "KPH2O4",
+      "train_reaction_frequency": 30
+    },
+    {
+      "index": 298,
+      "composition_key": "Na:2|S:1",
+      "reduced_formula": "Na2S",
+      "train_reaction_frequency": 30
+    },
+    {
+      "index": 299,
+      "composition_key": "Se:1|Zn:1",
+      "reduced_formula": "ZnSe",
+      "train_reaction_frequency": 30
+    },
+    {
+      "index": 300,
+      "composition_key": "F:3|Ho:1",
+      "reduced_formula": "HoF3",
+      "train_reaction_frequency": 29
+    },
+    {
+      "index": 301,
+      "composition_key": "H:2|O:4|S:1",
+      "reduced_formula": "H2SO4",
+      "train_reaction_frequency": 29
+    },
+    {
+      "index": 302,
+      "composition_key": "O:1|Sn:1",
+      "reduced_formula": "SnO",
+      "train_reaction_frequency": 29
+    },
+    {
+      "index": 303,
+      "composition_key": "C:4|H:6|Mn:1|O:4",
+      "reduced_formula": "MnH6C4O4",
+      "train_reaction_frequency": 28
+    },
+    {
+      "index": 304,
+      "composition_key": "Ce:1|N:3|O:9",
+      "reduced_formula": "CeN3O9",
+      "train_reaction_frequency": 28
+    },
+    {
+      "index": 305,
+      "composition_key": "Hg:1",
+      "reduced_formula": "Hg",
+      "train_reaction_frequency": 28
+    },
+    {
+      "index": 306,
+      "composition_key": "K:2|O:4|S:1",
+      "reduced_formula": "K2SO4",
+      "train_reaction_frequency": 28
+    },
+    {
+      "index": 307,
+      "composition_key": "Mo:1|S:2",
+      "reduced_formula": "MoS2",
+      "train_reaction_frequency": 28
+    },
+    {
+      "index": 308,
+      "composition_key": "S:2|Sn:1",
+      "reduced_formula": "SnS2",
+      "train_reaction_frequency": 28
+    },
+    {
+      "index": 309,
+      "composition_key": "C:1|H:3|O:3",
+      "reduced_formula": "H3CO3",
+      "train_reaction_frequency": 27
+    },
+    {
+      "index": 310,
+      "composition_key": "C:1|H:4|N:2|O:1",
+      "reduced_formula": "H4CN2O",
+      "train_reaction_frequency": 27
+    },
+    {
+      "index": 311,
+      "composition_key": "Cl:1|K:1|O:4",
+      "reduced_formula": "KClO4",
+      "train_reaction_frequency": 27
+    },
+    {
+      "index": 312,
+      "composition_key": "Cl:2|Zn:1",
+      "reduced_formula": "ZnCl2",
+      "train_reaction_frequency": 27
+    },
+    {
+      "index": 313,
+      "composition_key": "Ga:2|Se:3",
+      "reduced_formula": "Ga2Se3",
+      "train_reaction_frequency": 27
+    },
+    {
+      "index": 314,
+      "composition_key": "H:2|Ti:1",
+      "reduced_formula": "TiH2",
+      "train_reaction_frequency": 27
+    },
+    {
+      "index": 315,
+      "composition_key": "La:1|N:3|O:9",
+      "reduced_formula": "LaN3O9",
+      "train_reaction_frequency": 27
+    },
+    {
+      "index": 316,
+      "composition_key": "S:3|Sb:2",
+      "reduced_formula": "Sb2S3",
+      "train_reaction_frequency": 27
+    },
+    {
+      "index": 317,
+      "composition_key": "Al:2|H:4|O:9|Si:2",
+      "reduced_formula": "Al2Si2H4O9",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 318,
+      "composition_key": "C:1|H:2|O:1",
+      "reduced_formula": "H2CO",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 319,
+      "composition_key": "Ca:1|N:2|O:6",
+      "reduced_formula": "CaN2O6",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 320,
+      "composition_key": "Cl:1|Rb:1",
+      "reduced_formula": "RbCl",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 321,
+      "composition_key": "Cl:2|Mg:1",
+      "reduced_formula": "MgCl2",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 322,
+      "composition_key": "F:1|H:1",
+      "reduced_formula": "HF",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 323,
+      "composition_key": "F:3|Fe:1",
+      "reduced_formula": "FeF3",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 324,
+      "composition_key": "Mn:2|N:1",
+      "reduced_formula": "Mn2N",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 325,
+      "composition_key": "O:3|Tl:2",
+      "reduced_formula": "Tl2O3",
+      "train_reaction_frequency": 26
+    },
+    {
+      "index": 326,
+      "composition_key": "Al:1|Cl:3",
+      "reduced_formula": "AlCl3",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 327,
+      "composition_key": "Bi:1|Cl:1|O:1",
+      "reduced_formula": "BiClO",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 328,
+      "composition_key": "C:1|H:4|N:2|S:1",
+      "reduced_formula": "H4CSN2",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 329,
+      "composition_key": "C:2|Co:1|H:4|O:6",
+      "reduced_formula": "CoH4C2O6",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 330,
+      "composition_key": "F:1|Rb:1",
+      "reduced_formula": "RbF",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 331,
+      "composition_key": "In:2|S:3",
+      "reduced_formula": "In2S3",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 332,
+      "composition_key": "Li:2|O:4|S:1",
+      "reduced_formula": "Li2SO4",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 333,
+      "composition_key": "N:2|Sr:3",
+      "reduced_formula": "Sr3N2",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 334,
+      "composition_key": "Pb:1|S:1",
+      "reduced_formula": "PbS",
+      "train_reaction_frequency": 25
+    },
+    {
+      "index": 335,
+      "composition_key": "Ba:1|Br:2",
+      "reduced_formula": "BaBr2",
+      "train_reaction_frequency": 24
+    },
+    {
+      "index": 336,
+      "composition_key": "C:1|Zr:1",
+      "reduced_formula": "ZrC",
+      "train_reaction_frequency": 24
+    },
+    {
+      "index": 337,
+      "composition_key": "C:4|H:6|O:4|Zn:1",
+      "reduced_formula": "ZnH6C4O4",
+      "train_reaction_frequency": 24
+    },
+    {
+      "index": 338,
+      "composition_key": "Cd:1|S:1",
+      "reduced_formula": "CdS",
+      "train_reaction_frequency": 24
+    },
+    {
+      "index": 339,
+      "composition_key": "Cl:2|Sn:1",
+      "reduced_formula": "SnCl2",
+      "train_reaction_frequency": 24
+    },
+    {
+      "index": 340,
+      "composition_key": "Cu:1|S:1",
+      "reduced_formula": "CuS",
+      "train_reaction_frequency": 24
+    },
+    {
+      "index": 341,
+      "composition_key": "I:1|K:1",
+      "reduced_formula": "KI",
+      "train_reaction_frequency": 24
+    },
+    {
+      "index": 342,
+      "composition_key": "Li:2|Mo:1|O:4",
+      "reduced_formula": "Li2MoO4",
+      "train_reaction_frequency": 24
+    },
+    {
+      "index": 343,
+      "composition_key": "As:1|Sm:1",
+      "reduced_formula": "SmAs",
+      "train_reaction_frequency": 23
+    },
+    {
+      "index": 344,
+      "composition_key": "C:2|H:4|Mn:1|O:6",
+      "reduced_formula": "MnH4C2O6",
+      "train_reaction_frequency": 23
+    },
+    {
+      "index": 345,
+      "composition_key": "C:3|Ce:2|O:9",
+      "reduced_formula": "Ce2C3O9",
+      "train_reaction_frequency": 23
+    },
+    {
+      "index": 346,
+      "composition_key": "F:3|Lu:1",
+      "reduced_formula": "LuF3",
+      "train_reaction_frequency": 23
+    },
+    {
+      "index": 347,
+      "composition_key": "H:12|N:2|O:12|Zn:1",
+      "reduced_formula": "ZnH12N2O12",
+      "train_reaction_frequency": 23
+    },
+    {
+      "index": 348,
+      "composition_key": "K:2|O:1",
+      "reduced_formula": "K2O",
+      "train_reaction_frequency": 23
+    },
+    {
+      "index": 349,
+      "composition_key": "Br:1|H:4|N:1",
+      "reduced_formula": "H4BrN",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 350,
+      "composition_key": "Br:1|Na:1",
+      "reduced_formula": "NaBr",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 351,
+      "composition_key": "C:4|H:10|O:6|Zn:1",
+      "reduced_formula": "ZnH10C4O6",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 352,
+      "composition_key": "Ca:1|S:1",
+      "reduced_formula": "CaS",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 353,
+      "composition_key": "Co:1|N:2|O:6",
+      "reduced_formula": "CoN2O6",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 354,
+      "composition_key": "F:3|Sm:1",
+      "reduced_formula": "SmF3",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 355,
+      "composition_key": "F:4|Zr:1",
+      "reduced_formula": "ZrF4",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 356,
+      "composition_key": "Fe:1|O:4|P:1",
+      "reduced_formula": "FePO4",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 357,
+      "composition_key": "H:1|Mn:1|O:2",
+      "reduced_formula": "MnHO2",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 358,
+      "composition_key": "Mo:1|Na:2|O:4",
+      "reduced_formula": "Na2MoO4",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 359,
+      "composition_key": "N:2|O:6|Pb:1",
+      "reduced_formula": "PbN2O6",
+      "train_reaction_frequency": 22
+    },
+    {
+      "index": 360,
+      "composition_key": "Br:1|K:1",
+      "reduced_formula": "KBr",
+      "train_reaction_frequency": 21
+    },
+    {
+      "index": 361,
+      "composition_key": "C:12|H:22|O:11",
+      "reduced_formula": "H22C12O11",
+      "train_reaction_frequency": 21
+    },
+    {
+      "index": 362,
+      "composition_key": "Cu:1|H:6|N:2|O:9",
+      "reduced_formula": "CuH6N2O9",
+      "train_reaction_frequency": 21
+    },
+    {
+      "index": 363,
+      "composition_key": "Cu:2|Se:1",
+      "reduced_formula": "Cu2Se",
+      "train_reaction_frequency": 21
+    },
+    {
+      "index": 364,
+      "composition_key": "Eu:1|N:1",
+      "reduced_formula": "EuN",
+      "train_reaction_frequency": 21
+    },
+    {
+      "index": 365,
+      "composition_key": "Eu:1|S:1",
+      "reduced_formula": "EuS",
+      "train_reaction_frequency": 21
+    },
+    {
+      "index": 366,
+      "composition_key": "Ge:1|S:2",
+      "reduced_formula": "GeS2",
+      "train_reaction_frequency": 21
+    },
+    {
+      "index": 367,
+      "composition_key": "N:2|Ni:1|O:6",
+      "reduced_formula": "NiN2O6",
+      "train_reaction_frequency": 21
+    },
+    {
+      "index": 368,
+      "composition_key": "Ag:2|S:1",
+      "reduced_formula": "Ag2S",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 369,
+      "composition_key": "As:1|Fe:2",
+      "reduced_formula": "Fe2As",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 370,
+      "composition_key": "Ba:1|H:18|O:10",
+      "reduced_formula": "BaH18O10",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 371,
+      "composition_key": "Bi:4|O:12|Ti:3",
+      "reduced_formula": "Ti3Bi4O12",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 372,
+      "composition_key": "Ce:1|Cl:3",
+      "reduced_formula": "CeCl3",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 373,
+      "composition_key": "Ce:2|S:3",
+      "reduced_formula": "Ce2S3",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 374,
+      "composition_key": "Cl:3|Fe:1",
+      "reduced_formula": "FeCl3",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 375,
+      "composition_key": "Co:1|H:2|O:2",
+      "reduced_formula": "CoH2O2",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 376,
+      "composition_key": "Cs:1|F:1",
+      "reduced_formula": "CsF",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 377,
+      "composition_key": "Cs:1|I:1",
+      "reduced_formula": "CsI",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 378,
+      "composition_key": "Fe:1|S:1",
+      "reduced_formula": "FeS",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 379,
+      "composition_key": "H:12|N:3|O:15|Y:1",
+      "reduced_formula": "YH12N3O15",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 380,
+      "composition_key": "H:8|Mn:1|N:2|O:10",
+      "reduced_formula": "MnH8N2O10",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 381,
+      "composition_key": "Mg:1|N:2|O:6",
+      "reduced_formula": "MgN2O6",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 382,
+      "composition_key": "O:7|Re:2",
+      "reduced_formula": "Re2O7",
+      "train_reaction_frequency": 20
+    },
+    {
+      "index": 383,
+      "composition_key": "As:1|La:1",
+      "reduced_formula": "LaAs",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 384,
+      "composition_key": "As:2|O:5",
+      "reduced_formula": "As2O5",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 385,
+      "composition_key": "B:2|Ti:1",
+      "reduced_formula": "TiB2",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 386,
+      "composition_key": "Br:2|Pb:1",
+      "reduced_formula": "PbBr2",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 387,
+      "composition_key": "C:12|H:28|O:4|Ti:1",
+      "reduced_formula": "TiH28C12O4",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 388,
+      "composition_key": "C:1|W:1",
+      "reduced_formula": "WC",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 389,
+      "composition_key": "Cl:2|Co:1|H:12|O:6",
+      "reduced_formula": "CoH12Cl2O6",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 390,
+      "composition_key": "Cl:3|Pr:1",
+      "reduced_formula": "PrCl3",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 391,
+      "composition_key": "Cr:1|O:3",
+      "reduced_formula": "CrO3",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 392,
+      "composition_key": "F:3|Ti:1",
+      "reduced_formula": "TiF3",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 393,
+      "composition_key": "I:2|Pb:1",
+      "reduced_formula": "PbI2",
+      "train_reaction_frequency": 19
+    },
+    {
+      "index": 394,
+      "composition_key": "Al:1|H:4|Li:1",
+      "reduced_formula": "LiAlH4",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 395,
+      "composition_key": "B:1|H:6|N:1",
+      "reduced_formula": "BH6N",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 396,
+      "composition_key": "B:4|Na:2|O:7",
+      "reduced_formula": "Na2B4O7",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 397,
+      "composition_key": "C:1|O:3|Sr:2",
+      "reduced_formula": "Sr2CO3",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 398,
+      "composition_key": "C:2|H:3|Li:1|O:2",
+      "reduced_formula": "LiH3C2O2",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 399,
+      "composition_key": "C:4|Co:1|H:6|O:4",
+      "reduced_formula": "CoH6C4O4",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 400,
+      "composition_key": "Cl:2|Co:1",
+      "reduced_formula": "CoCl2",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 401,
+      "composition_key": "Cl:3|La:1",
+      "reduced_formula": "LaCl3",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 402,
+      "composition_key": "Cl:5|Nb:1",
+      "reduced_formula": "NbCl5",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 403,
+      "composition_key": "Cr:1|O:2",
+      "reduced_formula": "CrO2",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 404,
+      "composition_key": "Cu:1|I:1",
+      "reduced_formula": "CuI",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 405,
+      "composition_key": "H:2|S:1",
+      "reduced_formula": "H2S",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 406,
+      "composition_key": "Mg:1|O:4|S:1",
+      "reduced_formula": "MgSO4",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 407,
+      "composition_key": "N:1|O:3|Rb:1",
+      "reduced_formula": "RbNO3",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 408,
+      "composition_key": "O:2|Pu:1",
+      "reduced_formula": "PuO2",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 409,
+      "composition_key": "Sb:2|Se:3",
+      "reduced_formula": "Sb2Se3",
+      "train_reaction_frequency": 18
+    },
+    {
+      "index": 410,
+      "composition_key": "Al:4|C:3",
+      "reduced_formula": "Al4C3",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 411,
+      "composition_key": "B:2|Mg:1",
+      "reduced_formula": "MgB2",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 412,
+      "composition_key": "Bi:1|Cl:3",
+      "reduced_formula": "BiCl3",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 413,
+      "composition_key": "Bi:2|Se:3",
+      "reduced_formula": "Bi2Se3",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 414,
+      "composition_key": "C:16|H:36|O:4|Ti:1",
+      "reduced_formula": "TiH36C16O4",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 415,
+      "composition_key": "C:1|H:1|O:2",
+      "reduced_formula": "HCO2",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 416,
+      "composition_key": "C:1|Ta:1",
+      "reduced_formula": "TaC",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 417,
+      "composition_key": "C:6|H:8|O:7",
+      "reduced_formula": "H8C6O7",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 418,
+      "composition_key": "Cl:1|Cu:1",
+      "reduced_formula": "CuCl",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 419,
+      "composition_key": "Cl:2|H:8|Mn:1|O:4",
+      "reduced_formula": "MnH8Cl2O4",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 420,
+      "composition_key": "Cl:2|Ni:1",
+      "reduced_formula": "NiCl2",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 421,
+      "composition_key": "Eu:1|N:3|O:9",
+      "reduced_formula": "EuN3O9",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 422,
+      "composition_key": "F:2|Mn:1",
+      "reduced_formula": "MnF2",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 423,
+      "composition_key": "H:2|Mn:1|O:5|S:1",
+      "reduced_formula": "MnH2SO5",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 424,
+      "composition_key": "H:6|O:6|Te:1",
+      "reduced_formula": "TeH6O6",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 425,
+      "composition_key": "Na:2|O:4|W:1",
+      "reduced_formula": "Na2WO4",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 426,
+      "composition_key": "S:1|Sn:1",
+      "reduced_formula": "SnS",
+      "train_reaction_frequency": 17
+    },
+    {
+      "index": 427,
+      "composition_key": "Ag:1|I:1",
+      "reduced_formula": "AgI",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 428,
+      "composition_key": "B:1|Li:1|O:2",
+      "reduced_formula": "LiBO2",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 429,
+      "composition_key": "Br:1|Li:1",
+      "reduced_formula": "LiBr",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 430,
+      "composition_key": "C:2|Fe:1|O:4",
+      "reduced_formula": "FeC2O4",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 431,
+      "composition_key": "Cl:2|Eu:1",
+      "reduced_formula": "EuCl2",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 432,
+      "composition_key": "Cu:1|N:2|O:6",
+      "reduced_formula": "CuN2O6",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 433,
+      "composition_key": "Cu:1|O:2|Sr:1",
+      "reduced_formula": "SrCuO2",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 434,
+      "composition_key": "In:2|Se:3",
+      "reduced_formula": "In2Se3",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 435,
+      "composition_key": "K:1|O:2",
+      "reduced_formula": "KO2",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 436,
+      "composition_key": "K:3|O:4|P:1",
+      "reduced_formula": "K3PO4",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 437,
+      "composition_key": "N:3|Na:1",
+      "reduced_formula": "NaN3",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 438,
+      "composition_key": "N:3|O:9|Y:1",
+      "reduced_formula": "YN3O9",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 439,
+      "composition_key": "Np:1",
+      "reduced_formula": "Np",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 440,
+      "composition_key": "O:3|U:1",
+      "reduced_formula": "UO3",
+      "train_reaction_frequency": 16
+    },
+    {
+      "index": 441,
+      "composition_key": "As:1|H:6|N:1|O:4",
+      "reduced_formula": "AsH6NO4",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 442,
+      "composition_key": "Ba:1|C:4|H:6|O:4",
+      "reduced_formula": "BaH6C4O4",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 443,
+      "composition_key": "C:1|Na:1|O:2",
+      "reduced_formula": "NaCO2",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 444,
+      "composition_key": "Ca:1|O:3|Ti:1",
+      "reduced_formula": "CaTiO3",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 445,
+      "composition_key": "Cd:1|Se:1",
+      "reduced_formula": "CdSe",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 446,
+      "composition_key": "Cl:3|Eu:1",
+      "reduced_formula": "EuCl3",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 447,
+      "composition_key": "Cl:3|Fe:1|H:12|O:6",
+      "reduced_formula": "FeH12Cl3O6",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 448,
+      "composition_key": "H:1|K:1",
+      "reduced_formula": "KH",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 449,
+      "composition_key": "H:5|N:1|O:1",
+      "reduced_formula": "H5NO",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 450,
+      "composition_key": "H:8|N:2|O:4|S:1",
+      "reduced_formula": "H8SN2O4",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 451,
+      "composition_key": "K:2|Se:1",
+      "reduced_formula": "K2Se",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 452,
+      "composition_key": "Li:1|Nb:1|O:3",
+      "reduced_formula": "LiNbO3",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 453,
+      "composition_key": "Li:2|O:3|Si:1",
+      "reduced_formula": "Li2SiO3",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 454,
+      "composition_key": "Na:1|Nb:1|O:3",
+      "reduced_formula": "NaNbO3",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 455,
+      "composition_key": "Na:3|O:4|P:1",
+      "reduced_formula": "Na3PO4",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 456,
+      "composition_key": "Nb:1|O:2",
+      "reduced_formula": "NbO2",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 457,
+      "composition_key": "Nb:2|O:6|Sr:1",
+      "reduced_formula": "SrNb2O6",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 458,
+      "composition_key": "O:1|Ti:1",
+      "reduced_formula": "TiO",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 459,
+      "composition_key": "O:3|Te:1",
+      "reduced_formula": "TeO3",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 460,
+      "composition_key": "S:2|Ti:1",
+      "reduced_formula": "TiS2",
+      "train_reaction_frequency": 15
+    },
+    {
+      "index": 461,
+      "composition_key": "Al:1|H:1|O:2",
+      "reduced_formula": "AlHO2",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 462,
+      "composition_key": "As:2|O:3",
+      "reduced_formula": "As2O3",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 463,
+      "composition_key": "B:2|H:8|Mg:1",
+      "reduced_formula": "MgB2H8",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 464,
+      "composition_key": "Ba:1|Cu:1|O:2",
+      "reduced_formula": "BaCuO2",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 465,
+      "composition_key": "Bi:2|Te:3",
+      "reduced_formula": "Bi2Te3",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 466,
+      "composition_key": "C:1|H:5|N:1|O:3",
+      "reduced_formula": "H5CNO3",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 467,
+      "composition_key": "C:2|H:6|O:1",
+      "reduced_formula": "H6C2O",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 468,
+      "composition_key": "C:8|H:20|O:4|Si:1",
+      "reduced_formula": "SiH20C8O4",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 469,
+      "composition_key": "Ca:2|Cu:1|O:3",
+      "reduced_formula": "Ca2CuO3",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 470,
+      "composition_key": "Cl:2|Fe:1",
+      "reduced_formula": "FeCl2",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 471,
+      "composition_key": "Fe:1|H:1|O:2",
+      "reduced_formula": "FeHO2",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 472,
+      "composition_key": "H:4|Na:2|O:6|W:1",
+      "reduced_formula": "Na2H4WO6",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 473,
+      "composition_key": "Mg:2|Si:1",
+      "reduced_formula": "Mg2Si",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 474,
+      "composition_key": "Nb:2|O:3",
+      "reduced_formula": "Nb2O3",
+      "train_reaction_frequency": 14
+    },
+    {
+      "index": 475,
+      "composition_key": "Ag:1|Cl:1",
+      "reduced_formula": "AgCl",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 476,
+      "composition_key": "Al:1|H:4|Na:1",
+      "reduced_formula": "NaAlH4",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 477,
+      "composition_key": "Ba:1|O:3|Zr:1",
+      "reduced_formula": "BaZrO3",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 478,
+      "composition_key": "Bi:1|F:3",
+      "reduced_formula": "BiF3",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 479,
+      "composition_key": "Bi:1|I:3",
+      "reduced_formula": "BiI3",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 480,
+      "composition_key": "Cd:1|Cl:2",
+      "reduced_formula": "CdCl2",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 481,
+      "composition_key": "Cl:3|Ti:1",
+      "reduced_formula": "TiCl3",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 482,
+      "composition_key": "Cl:4|Zr:1",
+      "reduced_formula": "ZrCl4",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 483,
+      "composition_key": "Co:1|Li:1|O:2",
+      "reduced_formula": "LiCoO2",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 484,
+      "composition_key": "Fe:1|O:4|S:1",
+      "reduced_formula": "FeSO4",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 485,
+      "composition_key": "Fe:1|P:1",
+      "reduced_formula": "FeP",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 486,
+      "composition_key": "Ga:1|N:1",
+      "reduced_formula": "GaN",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 487,
+      "composition_key": "Gd:1|N:3|O:9",
+      "reduced_formula": "GdN3O9",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 488,
+      "composition_key": "H:12|N:3|O:15|Tb:1",
+      "reduced_formula": "TbH12N3O15",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 489,
+      "composition_key": "K:2|Mo:1|O:4",
+      "reduced_formula": "K2MoO4",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 490,
+      "composition_key": "Mg:2|Ni:1",
+      "reduced_formula": "Mg2Ni",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 491,
+      "composition_key": "Mg:3|N:2",
+      "reduced_formula": "Mg3N2",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 492,
+      "composition_key": "Ni:2|P:1",
+      "reduced_formula": "Ni2P",
+      "train_reaction_frequency": 13
+    },
+    {
+      "index": 493,
+      "composition_key": "Bi:1|Br:3",
+      "reduced_formula": "BiBr3",
+      "train_reaction_frequency": 12
+    },
+    {
+      "index": 494,
+      "composition_key": "Br:3|La:1",
+      "reduced_formula": "LaBr3",
+      "train_reaction_frequency": 12
+    },
+    {
+      "index": 495,
+      "composition_key": "C:1|Cu:1|O:3",
+      "reduced_formula": "CuCO3",
+      "train_reaction_frequency": 12
+    },
+    {
+      "index": 496,
+      "composition_key": "C:1|O:1",
+      "reduced_formula": "CO",
+      "train_reaction_frequency": 12
+    },
+    {
+      "index": 497,
+      "composition_key": "C:4|H:6|Ni:1|O:4",
+      "reduced_formula": "NiH6C4O4",
+      "train_reaction_frequency": 12
+    },
+    {
+      "index": 498,
+      "composition_key": "Ca:1|H:5|O:6|P:1",
+      "reduced_formula": "CaPH5O6",
+      "train_reaction_frequency": 12
+    },
+    {
+      "index": 499,
+      "composition_key": "Ca:3|O:8|P:2",
+      "reduced_formula": "Ca3P2O8",
+      "train_reaction_frequency": 12
+    }
+  ],
+  "verification": {
+    "labels_count_equals_k": true,
+    "labels_indices_contiguous": true,
+    "labels_keys_unique": true,
+    "labels_formulas_unique": true,
+    "labels_fields_exact": true,
+    "labels_frequencies_recounted_from_train": true,
+    "labels_order_follows_rule": true,
+    "labels_equal_top_k_of_ranking": true,
+    "no_label_outside_train": true,
+    "every_frequency_at_least_cut": true,
+    "no_excluded_key_more_frequent_than_cut": true,
+    "output_dir_contains_only_vocabulary_files": true,
+    "labels_frozen_before_eval_reads": true,
+    "labels_unchanged_after_eval_reads": true,
+    "no_reaction_truncated": true,
+    "split_files_unchanged": true,
+    "old_artifacts_unchanged": true
+  },
+  "statistics": {
+    "train_unique_precursor_keys": 3368,
+    "primary_coverage": {
+      "train": {
+        "reactions": 38265,
+        "precursor_occurrences": 121354,
+        "in_vocab_occurrences": 102561,
+        "occurrence_coverage": 0.8451390147831963,
+        "fully_iv_reactions": 25311,
+        "fully_iv_fraction": 0.6614660917287338,
+        "reactions_with_oov": 12954,
+        "reactions_with_oov_fraction": 0.33853390827126617,
+        "oov_occurrences": 18793,
+        "oov_per_reaction_histogram": {
+          "0": 25311,
+          "1": 8480,
+          "2": 3368,
+          "3": 894,
+          "4": 178,
+          "5": 22,
+          "6": 11,
+          "7": 1
+        },
+        "mean_oov_per_reaction": 0.4911276623546322,
+        "mean_oov_per_oov_reaction": 1.4507488034583913,
+        "max_oov_per_reaction": 7,
+        "unique_precursor_keys": 3368,
+        "unique_keys_in_vocab": 150,
+        "unique_oov_keys": 3218
+      },
+      "validation": {
+        "reactions": 2257,
+        "precursor_occurrences": 8000,
+        "in_vocab_occurrences": 6847,
+        "occurrence_coverage": 0.855875,
+        "fully_iv_reactions": 1490,
+        "fully_iv_fraction": 0.6601683650863979,
+        "reactions_with_oov": 767,
+        "reactions_with_oov_fraction": 0.33983163491360213,
+        "oov_occurrences": 1153,
+        "oov_per_reaction_histogram": {
+          "0": 1490,
+          "1": 490,
+          "2": 185,
+          "3": 75,
+          "4": 17
+        },
+        "mean_oov_per_reaction": 0.5108551174124945,
+        "mean_oov_per_oov_reaction": 1.5032594524119949,
+        "max_oov_per_reaction": 4,
+        "unique_precursor_keys": 680,
+        "unique_keys_in_vocab": 150,
+        "unique_oov_keys": 530
+      },
+      "test": {
+        "reactions": 6068,
+        "precursor_occurrences": 22027,
+        "in_vocab_occurrences": 19187,
+        "occurrence_coverage": 0.8710673264629772,
+        "fully_iv_reactions": 4121,
+        "fully_iv_fraction": 0.6791364535266974,
+        "reactions_with_oov": 1947,
+        "reactions_with_oov_fraction": 0.32086354647330256,
+        "oov_occurrences": 2840,
+        "oov_per_reaction_histogram": {
+          "0": 4121,
+          "1": 1294,
+          "2": 475,
+          "3": 134,
+          "4": 33,
+          "5": 7,
+          "6": 3,
+          "9": 1
+        },
+        "mean_oov_per_reaction": 0.46802900461437047,
+        "mean_oov_per_oov_reaction": 1.4586543400102723,
+        "max_oov_per_reaction": 9,
+        "unique_precursor_keys": 1144,
+        "unique_keys_in_vocab": 150,
+        "unique_oov_keys": 994
+      }
+    },
+    "curves": {
+      "50": {
+        "train": {
+          "reactions": 38265,
+          "precursor_occurrences": 121354,
+          "in_vocab_occurrences": 72101,
+          "occurrence_coverage": 0.5941378116914152,
+          "fully_iv_reactions": 8611,
+          "fully_iv_fraction": 0.2250359336208023,
+          "reactions_with_oov": 29654,
+          "reactions_with_oov_fraction": 0.7749640663791977,
+          "oov_occurrences": 49253,
+          "oov_per_reaction_histogram": {
+            "0": 8611,
+            "1": 15213,
+            "2": 10373,
+            "3": 3201,
+            "4": 699,
+            "5": 125,
+            "6": 37,
+            "7": 3,
+            "9": 3
+          },
+          "mean_oov_per_reaction": 1.2871553639095779,
+          "mean_oov_per_oov_reaction": 1.6609226411276725,
+          "max_oov_per_reaction": 9,
+          "unique_precursor_keys": 3368,
+          "unique_keys_in_vocab": 50,
+          "unique_oov_keys": 3318
+        },
+        "validation": {
+          "reactions": 2257,
+          "precursor_occurrences": 8000,
+          "in_vocab_occurrences": 4761,
+          "occurrence_coverage": 0.595125,
+          "fully_iv_reactions": 424,
+          "fully_iv_fraction": 0.18785999113867966,
+          "reactions_with_oov": 1833,
+          "reactions_with_oov_fraction": 0.8121400088613203,
+          "oov_occurrences": 3239,
+          "oov_per_reaction_histogram": {
+            "0": 424,
+            "1": 855,
+            "2": 661,
+            "3": 236,
+            "4": 61,
+            "5": 14,
+            "6": 5,
+            "10": 1
+          },
+          "mean_oov_per_reaction": 1.4350908285334514,
+          "mean_oov_per_oov_reaction": 1.7670485542825969,
+          "max_oov_per_reaction": 10,
+          "unique_precursor_keys": 680,
+          "unique_keys_in_vocab": 50,
+          "unique_oov_keys": 630
+        },
+        "test": {
+          "reactions": 6068,
+          "precursor_occurrences": 22027,
+          "in_vocab_occurrences": 13254,
+          "occurrence_coverage": 0.6017160757252463,
+          "fully_iv_reactions": 1181,
+          "fully_iv_fraction": 0.19462755438365195,
+          "reactions_with_oov": 4887,
+          "reactions_with_oov_fraction": 0.805372445616348,
+          "oov_occurrences": 8773,
+          "oov_per_reaction_histogram": {
+            "0": 1181,
+            "1": 2229,
+            "2": 1795,
+            "3": 609,
+            "4": 182,
+            "5": 53,
+            "6": 11,
+            "7": 2,
+            "8": 3,
+            "9": 1,
+            "10": 1,
+            "11": 1
+          },
+          "mean_oov_per_reaction": 1.4457811470006592,
+          "mean_oov_per_oov_reaction": 1.795170861469204,
+          "max_oov_per_reaction": 11,
+          "unique_precursor_keys": 1144,
+          "unique_keys_in_vocab": 50,
+          "unique_oov_keys": 1094
+        }
+      },
+      "100": {
+        "train": {
+          "reactions": 38265,
+          "precursor_occurrences": 121354,
+          "in_vocab_occurrences": 94099,
+          "occurrence_coverage": 0.7754091336091106,
+          "fully_iv_reactions": 19988,
+          "fully_iv_fraction": 0.5223572455246308,
+          "reactions_with_oov": 18277,
+          "reactions_with_oov_fraction": 0.47764275447536914,
+          "oov_occurrences": 27255,
+          "oov_per_reaction_histogram": {
+            "0": 19988,
+            "1": 11686,
+            "2": 4749,
+            "3": 1416,
+            "4": 340,
+            "5": 59,
+            "6": 23,
+            "7": 3,
+            "9": 1
+          },
+          "mean_oov_per_reaction": 0.7122696981575852,
+          "mean_oov_per_oov_reaction": 1.49121847130273,
+          "max_oov_per_reaction": 9,
+          "unique_precursor_keys": 3368,
+          "unique_keys_in_vocab": 100,
+          "unique_oov_keys": 3268
+        },
+        "validation": {
+          "reactions": 2257,
+          "precursor_occurrences": 8000,
+          "in_vocab_occurrences": 6315,
+          "occurrence_coverage": 0.789375,
+          "fully_iv_reactions": 1170,
+          "fully_iv_fraction": 0.5183872396987151,
+          "reactions_with_oov": 1087,
+          "reactions_with_oov_fraction": 0.4816127603012849,
+          "oov_occurrences": 1685,
+          "oov_per_reaction_histogram": {
+            "0": 1170,
+            "1": 684,
+            "2": 256,
+            "3": 112,
+            "4": 26,
+            "5": 6,
+            "6": 2,
+            "7": 1
+          },
+          "mean_oov_per_reaction": 0.7465662383695171,
+          "mean_oov_per_oov_reaction": 1.5501379944802207,
+          "max_oov_per_reaction": 7,
+          "unique_precursor_keys": 680,
+          "unique_keys_in_vocab": 100,
+          "unique_oov_keys": 580
+        },
+        "test": {
+          "reactions": 6068,
+          "precursor_occurrences": 22027,
+          "in_vocab_occurrences": 17680,
+          "occurrence_coverage": 0.8026512915966768,
+          "fully_iv_reactions": 3238,
+          "fully_iv_fraction": 0.533618984838497,
+          "reactions_with_oov": 2830,
+          "reactions_with_oov_fraction": 0.466381015161503,
+          "oov_occurrences": 4347,
+          "oov_per_reaction_histogram": {
+            "0": 3238,
+            "1": 1756,
+            "2": 763,
+            "3": 225,
+            "4": 56,
+            "5": 20,
+            "6": 7,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "mean_oov_per_reaction": 0.716381015161503,
+          "mean_oov_per_oov_reaction": 1.5360424028268551,
+          "max_oov_per_reaction": 9,
+          "unique_precursor_keys": 1144,
+          "unique_keys_in_vocab": 100,
+          "unique_oov_keys": 1044
+        }
+      },
+      "150": {
+        "train": {
+          "reactions": 38265,
+          "precursor_occurrences": 121354,
+          "in_vocab_occurrences": 102561,
+          "occurrence_coverage": 0.8451390147831963,
+          "fully_iv_reactions": 25311,
+          "fully_iv_fraction": 0.6614660917287338,
+          "reactions_with_oov": 12954,
+          "reactions_with_oov_fraction": 0.33853390827126617,
+          "oov_occurrences": 18793,
+          "oov_per_reaction_histogram": {
+            "0": 25311,
+            "1": 8480,
+            "2": 3368,
+            "3": 894,
+            "4": 178,
+            "5": 22,
+            "6": 11,
+            "7": 1
+          },
+          "mean_oov_per_reaction": 0.4911276623546322,
+          "mean_oov_per_oov_reaction": 1.4507488034583913,
+          "max_oov_per_reaction": 7,
+          "unique_precursor_keys": 3368,
+          "unique_keys_in_vocab": 150,
+          "unique_oov_keys": 3218
+        },
+        "validation": {
+          "reactions": 2257,
+          "precursor_occurrences": 8000,
+          "in_vocab_occurrences": 6847,
+          "occurrence_coverage": 0.855875,
+          "fully_iv_reactions": 1490,
+          "fully_iv_fraction": 0.6601683650863979,
+          "reactions_with_oov": 767,
+          "reactions_with_oov_fraction": 0.33983163491360213,
+          "oov_occurrences": 1153,
+          "oov_per_reaction_histogram": {
+            "0": 1490,
+            "1": 490,
+            "2": 185,
+            "3": 75,
+            "4": 17
+          },
+          "mean_oov_per_reaction": 0.5108551174124945,
+          "mean_oov_per_oov_reaction": 1.5032594524119949,
+          "max_oov_per_reaction": 4,
+          "unique_precursor_keys": 680,
+          "unique_keys_in_vocab": 150,
+          "unique_oov_keys": 530
+        },
+        "test": {
+          "reactions": 6068,
+          "precursor_occurrences": 22027,
+          "in_vocab_occurrences": 19187,
+          "occurrence_coverage": 0.8710673264629772,
+          "fully_iv_reactions": 4121,
+          "fully_iv_fraction": 0.6791364535266974,
+          "reactions_with_oov": 1947,
+          "reactions_with_oov_fraction": 0.32086354647330256,
+          "oov_occurrences": 2840,
+          "oov_per_reaction_histogram": {
+            "0": 4121,
+            "1": 1294,
+            "2": 475,
+            "3": 134,
+            "4": 33,
+            "5": 7,
+            "6": 3,
+            "9": 1
+          },
+          "mean_oov_per_reaction": 0.46802900461437047,
+          "mean_oov_per_oov_reaction": 1.4586543400102723,
+          "max_oov_per_reaction": 9,
+          "unique_precursor_keys": 1144,
+          "unique_keys_in_vocab": 150,
+          "unique_oov_keys": 994
+        }
+      },
+      "300": {
+        "train": {
+          "reactions": 38265,
+          "precursor_occurrences": 121354,
+          "in_vocab_occurrences": 110977,
+          "occurrence_coverage": 0.9144898396426983,
+          "fully_iv_reactions": 30239,
+          "fully_iv_fraction": 0.7902521886841761,
+          "reactions_with_oov": 8026,
+          "reactions_with_oov_fraction": 0.20974781131582387,
+          "oov_occurrences": 10377,
+          "oov_per_reaction_histogram": {
+            "0": 30239,
+            "1": 6020,
+            "2": 1703,
+            "3": 265,
+            "4": 35,
+            "5": 2,
+            "6": 1
+          },
+          "mean_oov_per_reaction": 0.271187769502156,
+          "mean_oov_per_oov_reaction": 1.29292300024919,
+          "max_oov_per_reaction": 6,
+          "unique_precursor_keys": 3368,
+          "unique_keys_in_vocab": 300,
+          "unique_oov_keys": 3068
+        },
+        "validation": {
+          "reactions": 2257,
+          "precursor_occurrences": 8000,
+          "in_vocab_occurrences": 7343,
+          "occurrence_coverage": 0.917875,
+          "fully_iv_reactions": 1764,
+          "fully_iv_fraction": 0.7815684536996013,
+          "reactions_with_oov": 493,
+          "reactions_with_oov_fraction": 0.21843154630039877,
+          "oov_occurrences": 657,
+          "oov_per_reaction_histogram": {
+            "0": 1764,
+            "1": 358,
+            "2": 109,
+            "3": 23,
+            "4": 3
+          },
+          "mean_oov_per_reaction": 0.2910943730615862,
+          "mean_oov_per_oov_reaction": 1.332657200811359,
+          "max_oov_per_reaction": 4,
+          "unique_precursor_keys": 680,
+          "unique_keys_in_vocab": 280,
+          "unique_oov_keys": 400
+        },
+        "test": {
+          "reactions": 6068,
+          "precursor_occurrences": 22027,
+          "in_vocab_occurrences": 20343,
+          "occurrence_coverage": 0.9235483724519907,
+          "fully_iv_reactions": 4813,
+          "fully_iv_fraction": 0.7931773236651285,
+          "reactions_with_oov": 1255,
+          "reactions_with_oov_fraction": 0.20682267633487145,
+          "oov_occurrences": 1684,
+          "oov_per_reaction_histogram": {
+            "0": 4813,
+            "1": 917,
+            "2": 276,
+            "3": 43,
+            "4": 12,
+            "5": 6,
+            "8": 1
+          },
+          "mean_oov_per_reaction": 0.27752142386288725,
+          "mean_oov_per_oov_reaction": 1.3418326693227092,
+          "max_oov_per_reaction": 8,
+          "unique_precursor_keys": 1144,
+          "unique_keys_in_vocab": 293,
+          "unique_oov_keys": 851
+        }
+      },
+      "500": {
+        "train": {
+          "reactions": 38265,
+          "precursor_occurrences": 121354,
+          "in_vocab_occurrences": 114771,
+          "occurrence_coverage": 0.9457537452411952,
+          "fully_iv_reactions": 32688,
+          "fully_iv_fraction": 0.8542532340258722,
+          "reactions_with_oov": 5577,
+          "reactions_with_oov_fraction": 0.1457467659741278,
+          "oov_occurrences": 6583,
+          "oov_per_reaction_histogram": {
+            "0": 32688,
+            "1": 4665,
+            "2": 827,
+            "3": 76,
+            "4": 9
+          },
+          "mean_oov_per_reaction": 0.17203710963021038,
+          "mean_oov_per_oov_reaction": 1.1803837188452573,
+          "max_oov_per_reaction": 4,
+          "unique_precursor_keys": 3368,
+          "unique_keys_in_vocab": 500,
+          "unique_oov_keys": 2868
+        },
+        "validation": {
+          "reactions": 2257,
+          "precursor_occurrences": 8000,
+          "in_vocab_occurrences": 7616,
+          "occurrence_coverage": 0.952,
+          "fully_iv_reactions": 1929,
+          "fully_iv_fraction": 0.8546743464776252,
+          "reactions_with_oov": 328,
+          "reactions_with_oov_fraction": 0.14532565352237484,
+          "oov_occurrences": 384,
+          "oov_per_reaction_histogram": {
+            "0": 1929,
+            "1": 276,
+            "2": 48,
+            "3": 4
+          },
+          "mean_oov_per_reaction": 0.17013735046521933,
+          "mean_oov_per_oov_reaction": 1.170731707317073,
+          "max_oov_per_reaction": 3,
+          "unique_precursor_keys": 680,
+          "unique_keys_in_vocab": 395,
+          "unique_oov_keys": 285
+        },
+        "test": {
+          "reactions": 6068,
+          "precursor_occurrences": 22027,
+          "in_vocab_occurrences": 20950,
+          "occurrence_coverage": 0.9511054614790938,
+          "fully_iv_reactions": 5155,
+          "fully_iv_fraction": 0.8495385629531971,
+          "reactions_with_oov": 913,
+          "reactions_with_oov_fraction": 0.1504614370468029,
+          "oov_occurrences": 1077,
+          "oov_per_reaction_histogram": {
+            "0": 5155,
+            "1": 770,
+            "2": 128,
+            "3": 12,
+            "4": 1,
+            "5": 1,
+            "6": 1
+          },
+          "mean_oov_per_reaction": 0.17748846407382993,
+          "mean_oov_per_oov_reaction": 1.1796276013143483,
+          "max_oov_per_reaction": 6,
+          "unique_precursor_keys": 1144,
+          "unique_keys_in_vocab": 453,
+          "unique_oov_keys": 691
+        }
+      }
+    },
+    "boundaries": {
+      "50": {
+        "k": 50,
+        "available": 3368,
+        "cut_frequency": 694,
+        "next_frequency": 690,
+        "tied_keys_inside": 1,
+        "tied_keys_outside": 0,
+        "tie_break_decides_membership": false
+      },
+      "100": {
+        "k": 100,
+        "available": 3368,
+        "cut_frequency": 250,
+        "next_frequency": 245,
+        "tied_keys_inside": 1,
+        "tied_keys_outside": 0,
+        "tie_break_decides_membership": false
+      },
+      "150": {
+        "k": 150,
+        "available": 3368,
+        "cut_frequency": 109,
+        "next_frequency": 108,
+        "tied_keys_inside": 1,
+        "tied_keys_outside": 0,
+        "tie_break_decides_membership": false
+      },
+      "300": {
+        "k": 300,
+        "available": 3368,
+        "cut_frequency": 30,
+        "next_frequency": 29,
+        "tied_keys_inside": 5,
+        "tied_keys_outside": 0,
+        "tie_break_decides_membership": false
+      },
+      "500": {
+        "k": 500,
+        "available": 3368,
+        "cut_frequency": 12,
+        "next_frequency": 12,
+        "tied_keys_inside": 7,
+        "tied_keys_outside": 15,
+        "tie_break_decides_membership": true
+      }
+    },
+    "lengths": {
+      "train": {
+        "reactions": 38265,
+        "max_length": 13,
+        "length_histogram": {
+          "1": 581,
+          "2": 9655,
+          "3": 16280,
+          "4": 7924,
+          "5": 2612,
+          "6": 831,
+          "7": 258,
+          "8": 74,
+          "9": 27,
+          "10": 17,
+          "11": 3,
+          "12": 2,
+          "13": 1
+        },
+        "reactions_above_threshold": 6,
+        "above_threshold_histogram": {
+          "11": 3,
+          "12": 2,
+          "13": 1
+        },
+        "above_threshold_reaction_ids": [
+          "rxn_44cc3793e8199b5d",
+          "rxn_7cf4aa5e0b91f3c5",
+          "rxn_9837881bff0562d2",
+          "rxn_a8d5ca7ec1a1db00",
+          "rxn_c615040e2210353b",
+          "rxn_fc46cd54fae634d8"
+        ]
+      },
+      "validation": {
+        "reactions": 2257,
+        "max_length": 11,
+        "length_histogram": {
+          "1": 21,
+          "2": 379,
+          "3": 852,
+          "4": 585,
+          "5": 280,
+          "6": 92,
+          "7": 27,
+          "8": 12,
+          "9": 4,
+          "10": 3,
+          "11": 2
+        },
+        "reactions_above_threshold": 2,
+        "above_threshold_histogram": {
+          "11": 2
+        },
+        "above_threshold_reaction_ids": [
+          "rxn_2f17c228bc32db5a",
+          "rxn_aebdad6dd03482d5"
+        ]
+      },
+      "test": {
+        "reactions": 6068,
+        "max_length": 12,
+        "length_histogram": {
+          "1": 80,
+          "2": 1054,
+          "3": 2031,
+          "4": 1549,
+          "5": 852,
+          "6": 335,
+          "7": 105,
+          "8": 37,
+          "9": 12,
+          "10": 6,
+          "11": 3,
+          "12": 4
+        },
+        "reactions_above_threshold": 7,
+        "above_threshold_histogram": {
+          "11": 3,
+          "12": 4
+        },
+        "above_threshold_reaction_ids": [
+          "rxn_3b10f2e185f36973",
+          "rxn_61d37604e2893aae",
+          "rxn_914e7e87b8fabe03",
+          "rxn_965905eb7044fb7d",
+          "rxn_c5fa966575dcd0b0",
+          "rxn_cb2eca3ff52a11f5",
+          "rxn_e87626c3a9bf8b8f"
+        ]
+      }
+    },
+    "top_oov_test": [
+      {
+        "composition_key": "I:1",
+        "reduced_formula": "I",
+        "reactions": 39,
+        "train_reaction_frequency": 44
+      },
+      {
+        "composition_key": "Cl:1|Li:1",
+        "reduced_formula": "LiCl",
+        "reactions": 28,
+        "train_reaction_frequency": 97
+      },
+      {
+        "composition_key": "Na:2|O:1",
+        "reduced_formula": "Na2O",
+        "reactions": 25,
+        "train_reaction_frequency": 80
+      },
+      {
+        "composition_key": "O:3|Tb:2",
+        "reduced_formula": "Tb2O3",
+        "reactions": 23,
+        "train_reaction_frequency": 87
+      },
+      {
+        "composition_key": "Re:1",
+        "reduced_formula": "Re",
+        "reactions": 23,
+        "train_reaction_frequency": 91
+      },
+      {
+        "composition_key": "F:2|Mg:1",
+        "reduced_formula": "MgF2",
+        "reactions": 22,
+        "train_reaction_frequency": 79
+      },
+      {
+        "composition_key": "S:1|Zn:1",
+        "reduced_formula": "ZnS",
+        "reactions": 21,
+        "train_reaction_frequency": 101
+      },
+      {
+        "composition_key": "B:4|C:1",
+        "reduced_formula": "B4C",
+        "reactions": 20,
+        "train_reaction_frequency": 48
+      },
+      {
+        "composition_key": "Cl:1|Cs:1",
+        "reduced_formula": "CsCl",
+        "reactions": 20,
+        "train_reaction_frequency": 74
+      },
+      {
+        "composition_key": "F:3|Y:1",
+        "reduced_formula": "YF3",
+        "reactions": 20,
+        "train_reaction_frequency": 98
+      },
+      {
+        "composition_key": "Sc:1",
+        "reduced_formula": "Sc",
+        "reactions": 20,
+        "train_reaction_frequency": 79
+      },
+      {
+        "composition_key": "F:2|Sr:1",
+        "reduced_formula": "SrF2",
+        "reactions": 18,
+        "train_reaction_frequency": 106
+      },
+      {
+        "composition_key": "N:1|Na:1|O:3",
+        "reduced_formula": "NaNO3",
+        "reactions": 18,
+        "train_reaction_frequency": 72
+      },
+      {
+        "composition_key": "Al:1|F:3",
+        "reduced_formula": "AlF3",
+        "reactions": 17,
+        "train_reaction_frequency": 75
+      },
+      {
+        "composition_key": "Ag:1|N:1|O:3",
+        "reduced_formula": "AgNO3",
+        "reactions": 16,
+        "train_reaction_frequency": 82
+      }
+    ],
+    "top_oov_validation": [
+      {
+        "composition_key": "Li:2|S:1",
+        "reduced_formula": "Li2S",
+        "reactions": 15,
+        "train_reaction_frequency": 80
+      },
+      {
+        "composition_key": "P:2|S:5",
+        "reduced_formula": "P2S5",
+        "reactions": 13,
+        "train_reaction_frequency": 59
+      },
+      {
+        "composition_key": "F:2|Sr:1",
+        "reduced_formula": "SrF2",
+        "reactions": 11,
+        "train_reaction_frequency": 106
+      },
+      {
+        "composition_key": "S:1|Zn:1",
+        "reduced_formula": "ZnS",
+        "reactions": 11,
+        "train_reaction_frequency": 101
+      },
+      {
+        "composition_key": "Ba:1|N:2|O:6",
+        "reduced_formula": "BaN2O6",
+        "reactions": 10,
+        "train_reaction_frequency": 79
+      },
+      {
+        "composition_key": "Cl:1|Cs:1",
+        "reduced_formula": "CsCl",
+        "reactions": 10,
+        "train_reaction_frequency": 74
+      },
+      {
+        "composition_key": "C:1|H:4|N:2|S:1",
+        "reduced_formula": "H4CSN2",
+        "reactions": 9,
+        "train_reaction_frequency": 25
+      },
+      {
+        "composition_key": "C:1|Si:1",
+        "reduced_formula": "SiC",
+        "reactions": 9,
+        "train_reaction_frequency": 108
+      },
+      {
+        "composition_key": "F:3|Yb:1",
+        "reduced_formula": "YbF3",
+        "reactions": 9,
+        "train_reaction_frequency": 90
+      },
+      {
+        "composition_key": "Na:2|O:1",
+        "reduced_formula": "Na2O",
+        "reactions": 9,
+        "train_reaction_frequency": 80
+      },
+      {
+        "composition_key": "Al:1|H:18|N:3|O:18",
+        "reduced_formula": "AlH18N3O18",
+        "reactions": 8,
+        "train_reaction_frequency": 58
+      },
+      {
+        "composition_key": "Br:2|Pb:1",
+        "reduced_formula": "PbBr2",
+        "reactions": 8,
+        "train_reaction_frequency": 19
+      },
+      {
+        "composition_key": "Cs:1|I:1",
+        "reduced_formula": "CsI",
+        "reactions": 8,
+        "train_reaction_frequency": 20
+      },
+      {
+        "composition_key": "F:2|Pb:1",
+        "reduced_formula": "PbF2",
+        "reactions": 8,
+        "train_reaction_frequency": 87
+      },
+      {
+        "composition_key": "Fe:3|O:4",
+        "reduced_formula": "Fe3O4",
+        "reactions": 8,
+        "train_reaction_frequency": 81
+      }
+    ]
+  },
+  "protected_artifacts_before": {
+    "artifacts/time_verified_canonical/train.parquet": "dd4ecc9a959050aa6ef86563b547f9bf00ac4dfa259bcd2ae3e8173d5bdef37a",
+    "artifacts/time_verified_canonical/validation.parquet": "4be2942393a4b0619e2e4cb5950a96fad0844a75ed825a009157ab1a9a7dc9c7",
+    "artifacts/time_verified_canonical/test.parquet": "e30327db79edfd229e7d5d5df3af1fe5eb372a6d690d60c40a17d90bafe1f2b2",
+    "artifacts/time_verified_canonical/split_manifest.json": "c533e76febfd5a9bdd15ea3bc874c6be83a5b09a81ad554594d70acf40b82b11",
+    "artifacts/time_verified_rebuild/crossref_date_fields.parquet": "f875165dce47283e5144503c60938c5bbf9f22e2181a97d4e687aa718abbed15",
+    "artifacts/time_verified_rebuild/crossref_date_fields_manifest.json": "ef787ea965b6315bde4ce19ae6c9af2e6f19068eec350cc5e3a3b77e62814c74",
+    "artifacts/time_verified_rebuild/crossref_raw.sqlite": "cdcf6d5201b22ee1683e1ecff8d7a007d2a7721feed18e56e4eb394bf06b1def",
+    "artifacts/time_verified_rebuild/crossref_raw.sqlite.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/time_verified_rebuild/crossref_raw_manifest.json": "4281a9d790db509a4d4de464dc440ee9b9e7435958a3097bc15b444706f12c28",
+    "artifacts/time_verified_rebuild/doi_inventory.parquet": "ebf6ac4b2bf9670c70a7d783e53bb652f61f17412dcf1210c29c4477a09ccd89",
+    "artifacts/time_verified_rebuild/doi_inventory_manifest.json": "ae84384b027975531449c709a1bbded62a498e2d2d62eec656aa004e40e7b4c7",
+    "artifacts/time_verified_rebuild/raw_union.parquet": "b7dffbf69f62dee8016bc60b16591e3803060e04c4e8b6dbf430bb79d7a7c189",
+    "artifacts/time_verified_rebuild/raw_union_canonicalized.parquet": "447a91aac2acec657b1684341c92435e4b92786e28164e934b038484e375b998",
+    "artifacts/time_verified_rebuild/raw_union_canonicalized_manifest.json": "b94b1e094d04b61747abc296a518a298d3b93a488fa2f5ba774bace313fa5d25",
+    "artifacts/time_verified_rebuild/raw_union_dated.parquet": "b40477b88db3cfb31b38448666bf927ea6b3765d532bc0deb2da5f5bd6d57048",
+    "artifacts/time_verified_rebuild/raw_union_dated_manifest.json": "a57dfbcec4ed0c98364cfcb359588b9a24feb5b752476017c3af47d048d9eb5a",
+    "artifacts/time_verified_rebuild/raw_union_eligibility.parquet": "651377720cd3cf4f196c2933146ace3df82945129a7a441c301dbfa68d25ee13",
+    "artifacts/time_verified_rebuild/raw_union_eligibility_manifest.json": "71f394b3e53cebba901c7e21ad6b7987396e468539ca4396b788a88eacbead52",
+    "artifacts/time_verified_rebuild/raw_union_manifest.json": "bdd827bc4cc5db912bc44956c838b67ad9e80e709ea4dcd26a4fbdb328fa433d",
+    "artifacts/time_verified_rebuild/reaction_dedup_membership.parquet": "8d155730ab28d2d2652951b6881a78122021f3694676f0d671a094b00b11b0ca",
+    "artifacts/time_verified_rebuild/reactions_earliest_deduplicated.parquet": "2108e2f44b6964ad3475fb134c4c1038c02e36f8ebb6db9074629dd6eeee5632",
+    "artifacts/time_verified_rebuild/reactions_earliest_deduplicated_manifest.json": "6e48bdb62fbbec2faefedb40d70bedeb13a50fec5e601325cb1740a8be3047be",
+    "artifacts/time_verified/composition_featurizer/feature_names.json": "89b96f874b807226c4d66a1257c32ab57ada93da5c41a56f42430e429b3b4ae5",
+    "artifacts/time_verified/composition_featurizer/scaler.pkl": "56acbe3dd8d18e32e0c6928301b33b36c649d5cbf1f2dfa65f91786aab98d47a",
+    "artifacts/time_verified/label_encoder_k150/encoder_metadata.json": "61668a5754349bb798deaf2835ebcc12a82a7d887979e97f4d6849dd40a9b6b7",
+    "artifacts/time_verified/label_encoder_k150/labels.json": "594e9f6a0d219b324e29fe06175e375b0ed16b7c0f2902db91c584ec6c41e6cf",
+    "artifacts/time_verified/label_encoder_k150/mlb.pkl": "7cee840d22eaa2e9b18f515f3fb005ebd151e4729c5d7f6de0ac43de650a2727",
+    "artifacts/time_verified/rag_data_test.pkl": "878f51e38d97ebb19b2e76db787a9e4a2f5dd6724761dbddd56ef703c68cd2c4",
+    "artifacts/time_verified/rag_data_train.pkl": "85e1481b3333d190db1f40a003a985837c4877b070e7bafd2a863b76a543ceb2",
+    "artifacts/time_verified/rag_data_val.pkl": "2234b6504e40fbd11f5643ce46fc635a560d03d88783e35647328cac48aaa408",
+    "artifacts/time_verified/rag_manifest.json": "b2a8d8e4c3093b4be11507ef954378d0c213861825aed942fc44adf361fd15c6",
+    "research_strengthening/reports/RAW_UNION_REBUILD.md": "c4dd4d16a79d0486288423c1789e2747574f1f518d9facb284bfe55577e95e24",
+    "research_strengthening/reports/FORMULA_CANONICALIZATION.md": "cb07d7cce0b8dad77e6737ad1f7f3f45e6ea7fb36d6395dd088b81378dace25a",
+    "research_strengthening/reports/PRIMARY_ELIGIBILITY.md": "837bd961ed5d7c9ffe87f40d87b5a5b5c31bc07636267aa09d2f44f7895bc4f8",
+    "research_strengthening/reports/DOI_INVENTORY.md": "4a8a6cfac18d123a8428226a8362671e672fee9fa66406a1a5aac645ce75855b",
+    "research_strengthening/reports/CROSSREF_RAW_RETRIEVAL.md": "6ed5c1b6a376a48b4507d46a5aafb6c98d7f59175d2d246ff6bc16d1a629303d",
+    "research_strengthening/reports/CROSSREF_DATE_FIELDS.md": "a30f74883be5749c7441bb1a370b44013067dab5f6b7312df6a4d6eeb7a22d38",
+    "research_strengthening/reports/PUBLICATION_YEAR_ASSIGNMENT.md": "0b85b9f57455afb0d28026dec2363b242d431afb7a527826024e2138ad54a76b",
+    "research_strengthening/reports/EARLIEST_REACTION_DEDUPLICATION.md": "be90f974359c3a447906781eedc36628a7d84d6b772ea28a566a1f31a202914d",
+    "research_strengthening/reports/CANONICAL_TEMPORAL_SPLIT.md": "cc804b081456c393e46b4089c7b57689e4ce4c8a943d01d8884fbf7e28482355"
+  },
+  "protected_artifacts_after": {
+    "artifacts/time_verified_canonical/train.parquet": "dd4ecc9a959050aa6ef86563b547f9bf00ac4dfa259bcd2ae3e8173d5bdef37a",
+    "artifacts/time_verified_canonical/validation.parquet": "4be2942393a4b0619e2e4cb5950a96fad0844a75ed825a009157ab1a9a7dc9c7",
+    "artifacts/time_verified_canonical/test.parquet": "e30327db79edfd229e7d5d5df3af1fe5eb372a6d690d60c40a17d90bafe1f2b2",
+    "artifacts/time_verified_canonical/split_manifest.json": "c533e76febfd5a9bdd15ea3bc874c6be83a5b09a81ad554594d70acf40b82b11",
+    "artifacts/time_verified_rebuild/crossref_date_fields.parquet": "f875165dce47283e5144503c60938c5bbf9f22e2181a97d4e687aa718abbed15",
+    "artifacts/time_verified_rebuild/crossref_date_fields_manifest.json": "ef787ea965b6315bde4ce19ae6c9af2e6f19068eec350cc5e3a3b77e62814c74",
+    "artifacts/time_verified_rebuild/crossref_raw.sqlite": "cdcf6d5201b22ee1683e1ecff8d7a007d2a7721feed18e56e4eb394bf06b1def",
+    "artifacts/time_verified_rebuild/crossref_raw.sqlite.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/time_verified_rebuild/crossref_raw_manifest.json": "4281a9d790db509a4d4de464dc440ee9b9e7435958a3097bc15b444706f12c28",
+    "artifacts/time_verified_rebuild/doi_inventory.parquet": "ebf6ac4b2bf9670c70a7d783e53bb652f61f17412dcf1210c29c4477a09ccd89",
+    "artifacts/time_verified_rebuild/doi_inventory_manifest.json": "ae84384b027975531449c709a1bbded62a498e2d2d62eec656aa004e40e7b4c7",
+    "artifacts/time_verified_rebuild/raw_union.parquet": "b7dffbf69f62dee8016bc60b16591e3803060e04c4e8b6dbf430bb79d7a7c189",
+    "artifacts/time_verified_rebuild/raw_union_canonicalized.parquet": "447a91aac2acec657b1684341c92435e4b92786e28164e934b038484e375b998",
+    "artifacts/time_verified_rebuild/raw_union_canonicalized_manifest.json": "b94b1e094d04b61747abc296a518a298d3b93a488fa2f5ba774bace313fa5d25",
+    "artifacts/time_verified_rebuild/raw_union_dated.parquet": "b40477b88db3cfb31b38448666bf927ea6b3765d532bc0deb2da5f5bd6d57048",
+    "artifacts/time_verified_rebuild/raw_union_dated_manifest.json": "a57dfbcec4ed0c98364cfcb359588b9a24feb5b752476017c3af47d048d9eb5a",
+    "artifacts/time_verified_rebuild/raw_union_eligibility.parquet": "651377720cd3cf4f196c2933146ace3df82945129a7a441c301dbfa68d25ee13",
+    "artifacts/time_verified_rebuild/raw_union_eligibility_manifest.json": "71f394b3e53cebba901c7e21ad6b7987396e468539ca4396b788a88eacbead52",
+    "artifacts/time_verified_rebuild/raw_union_manifest.json": "bdd827bc4cc5db912bc44956c838b67ad9e80e709ea4dcd26a4fbdb328fa433d",
+    "artifacts/time_verified_rebuild/reaction_dedup_membership.parquet": "8d155730ab28d2d2652951b6881a78122021f3694676f0d671a094b00b11b0ca",
+    "artifacts/time_verified_rebuild/reactions_earliest_deduplicated.parquet": "2108e2f44b6964ad3475fb134c4c1038c02e36f8ebb6db9074629dd6eeee5632",
+    "artifacts/time_verified_rebuild/reactions_earliest_deduplicated_manifest.json": "6e48bdb62fbbec2faefedb40d70bedeb13a50fec5e601325cb1740a8be3047be",
+    "artifacts/time_verified/composition_featurizer/feature_names.json": "89b96f874b807226c4d66a1257c32ab57ada93da5c41a56f42430e429b3b4ae5",
+    "artifacts/time_verified/composition_featurizer/scaler.pkl": "56acbe3dd8d18e32e0c6928301b33b36c649d5cbf1f2dfa65f91786aab98d47a",
+    "artifacts/time_verified/label_encoder_k150/encoder_metadata.json": "61668a5754349bb798deaf2835ebcc12a82a7d887979e97f4d6849dd40a9b6b7",
+    "artifacts/time_verified/label_encoder_k150/labels.json": "594e9f6a0d219b324e29fe06175e375b0ed16b7c0f2902db91c584ec6c41e6cf",
+    "artifacts/time_verified/label_encoder_k150/mlb.pkl": "7cee840d22eaa2e9b18f515f3fb005ebd151e4729c5d7f6de0ac43de650a2727",
+    "artifacts/time_verified/rag_data_test.pkl": "878f51e38d97ebb19b2e76db787a9e4a2f5dd6724761dbddd56ef703c68cd2c4",
+    "artifacts/time_verified/rag_data_train.pkl": "85e1481b3333d190db1f40a003a985837c4877b070e7bafd2a863b76a543ceb2",
+    "artifacts/time_verified/rag_data_val.pkl": "2234b6504e40fbd11f5643ce46fc635a560d03d88783e35647328cac48aaa408",
+    "artifacts/time_verified/rag_manifest.json": "b2a8d8e4c3093b4be11507ef954378d0c213861825aed942fc44adf361fd15c6",
+    "research_strengthening/reports/RAW_UNION_REBUILD.md": "c4dd4d16a79d0486288423c1789e2747574f1f518d9facb284bfe55577e95e24",
+    "research_strengthening/reports/FORMULA_CANONICALIZATION.md": "cb07d7cce0b8dad77e6737ad1f7f3f45e6ea7fb36d6395dd088b81378dace25a",
+    "research_strengthening/reports/PRIMARY_ELIGIBILITY.md": "837bd961ed5d7c9ffe87f40d87b5a5b5c31bc07636267aa09d2f44f7895bc4f8",
+    "research_strengthening/reports/DOI_INVENTORY.md": "4a8a6cfac18d123a8428226a8362671e672fee9fa66406a1a5aac645ce75855b",
+    "research_strengthening/reports/CROSSREF_RAW_RETRIEVAL.md": "6ed5c1b6a376a48b4507d46a5aafb6c98d7f59175d2d246ff6bc16d1a629303d",
+    "research_strengthening/reports/CROSSREF_DATE_FIELDS.md": "a30f74883be5749c7441bb1a370b44013067dab5f6b7312df6a4d6eeb7a22d38",
+    "research_strengthening/reports/PUBLICATION_YEAR_ASSIGNMENT.md": "0b85b9f57455afb0d28026dec2363b242d431afb7a527826024e2138ad54a76b",
+    "research_strengthening/reports/EARLIEST_REACTION_DEDUPLICATION.md": "be90f974359c3a447906781eedc36628a7d84d6b772ea28a566a1f31a202914d",
+    "research_strengthening/reports/CANONICAL_TEMPORAL_SPLIT.md": "cc804b081456c393e46b4089c7b57689e4ce4c8a943d01d8884fbf7e28482355"
+  },
+  "environment": {
+    "python": "3.13.9",
+    "pyarrow": "22.0.0"
+  }
+}

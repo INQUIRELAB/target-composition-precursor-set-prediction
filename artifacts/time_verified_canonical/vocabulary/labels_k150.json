@@ -1,0 +1,913 @@
+{
+  "k": 150,
+  "fitted_on": {
+    "split": "train",
+    "path": "artifacts/time_verified_canonical/train.parquet",
+    "sha256": "dd4ecc9a959050aa6ef86563b547f9bf00ac4dfa259bcd2ae3e8173d5bdef37a",
+    "reactions": 38265,
+    "unique_precursor_keys": 3368
+  },
+  "ranking_rule": "descending training-reaction frequency (each composition key counted once per reaction), ties broken by ascending lexicographic composition key",
+  "labels": [
+    {
+      "index": 0,
+      "composition_key": "O:2|Ti:1",
+      "reduced_formula": "TiO2",
+      "train_reaction_frequency": 3410
+    },
+    {
+      "index": 1,
+      "composition_key": "C:1|O:3|Sr:1",
+      "reduced_formula": "SrCO3",
+      "train_reaction_frequency": 2830
+    },
+    {
+      "index": 2,
+      "composition_key": "Ba:1|C:1|O:3",
+      "reduced_formula": "BaCO3",
+      "train_reaction_frequency": 2803
+    },
+    {
+      "index": 3,
+      "composition_key": "C:1|Ca:1|O:3",
+      "reduced_formula": "CaCO3",
+      "train_reaction_frequency": 2703
+    },
+    {
+      "index": 4,
+      "composition_key": "La:2|O:3",
+      "reduced_formula": "La2O3",
+      "train_reaction_frequency": 2510
+    },
+    {
+      "index": 5,
+      "composition_key": "Ni:1",
+      "reduced_formula": "Ni",
+      "train_reaction_frequency": 2292
+    },
+    {
+      "index": 6,
+      "composition_key": "O:2|Si:1",
+      "reduced_formula": "SiO2",
+      "train_reaction_frequency": 2248
+    },
+    {
+      "index": 7,
+      "composition_key": "Fe:2|O:3",
+      "reduced_formula": "Fe2O3",
+      "train_reaction_frequency": 2232
+    },
+    {
+      "index": 8,
+      "composition_key": "Fe:1",
+      "reduced_formula": "Fe",
+      "train_reaction_frequency": 2168
+    },
+    {
+      "index": 9,
+      "composition_key": "C:1|Li:2|O:3",
+      "reduced_formula": "Li2CO3",
+      "train_reaction_frequency": 2133
+    },
+    {
+      "index": 10,
+      "composition_key": "Al:2|O:3",
+      "reduced_formula": "Al2O3",
+      "train_reaction_frequency": 1976
+    },
+    {
+      "index": 11,
+      "composition_key": "Bi:2|O:3",
+      "reduced_formula": "Bi2O3",
+      "train_reaction_frequency": 1947
+    },
+    {
+      "index": 12,
+      "composition_key": "Eu:2|O:3",
+      "reduced_formula": "Eu2O3",
+      "train_reaction_frequency": 1947
+    },
+    {
+      "index": 13,
+      "composition_key": "Al:1",
+      "reduced_formula": "Al",
+      "train_reaction_frequency": 1922
+    },
+    {
+      "index": 14,
+      "composition_key": "Nb:2|O:5",
+      "reduced_formula": "Nb2O5",
+      "train_reaction_frequency": 1892
+    },
+    {
+      "index": 15,
+      "composition_key": "C:1|Na:2|O:3",
+      "reduced_formula": "Na2CO3",
+      "train_reaction_frequency": 1712
+    },
+    {
+      "index": 16,
+      "composition_key": "O:1|Zn:1",
+      "reduced_formula": "ZnO",
+      "train_reaction_frequency": 1629
+    },
+    {
+      "index": 17,
+      "composition_key": "Cu:1",
+      "reduced_formula": "Cu",
+      "train_reaction_frequency": 1599
+    },
+    {
+      "index": 18,
+      "composition_key": "O:3|Y:2",
+      "reduced_formula": "Y2O3",
+      "train_reaction_frequency": 1589
+    },
+    {
+      "index": 19,
+      "composition_key": "Si:1",
+      "reduced_formula": "Si",
+      "train_reaction_frequency": 1577
+    },
+    {
+      "index": 20,
+      "composition_key": "Co:1",
+      "reduced_formula": "Co",
+      "train_reaction_frequency": 1561
+    },
+    {
+      "index": 21,
+      "composition_key": "B:1|H:3|O:3",
+      "reduced_formula": "BH3O3",
+      "train_reaction_frequency": 1282
+    },
+    {
+      "index": 22,
+      "composition_key": "Mg:1|O:1",
+      "reduced_formula": "MgO",
+      "train_reaction_frequency": 1264
+    },
+    {
+      "index": 23,
+      "composition_key": "Ti:1",
+      "reduced_formula": "Ti",
+      "train_reaction_frequency": 1202
+    },
+    {
+      "index": 24,
+      "composition_key": "Cu:1|O:1",
+      "reduced_formula": "CuO",
+      "train_reaction_frequency": 1191
+    },
+    {
+      "index": 25,
+      "composition_key": "Mn:1|O:2",
+      "reduced_formula": "MnO2",
+      "train_reaction_frequency": 1164
+    },
+    {
+      "index": 26,
+      "composition_key": "O:2|Zr:1",
+      "reduced_formula": "ZrO2",
+      "train_reaction_frequency": 1155
+    },
+    {
+      "index": 27,
+      "composition_key": "H:6|N:1|O:4|P:1",
+      "reduced_formula": "PH6NO4",
+      "train_reaction_frequency": 1142
+    },
+    {
+      "index": 28,
+      "composition_key": "Ce:1|O:2",
+      "reduced_formula": "CeO2",
+      "train_reaction_frequency": 1108
+    },
+    {
+      "index": 29,
+      "composition_key": "Sn:1",
+      "reduced_formula": "Sn",
+      "train_reaction_frequency": 1050
+    },
+    {
+      "index": 30,
+      "composition_key": "C:1|K:2|O:3",
+      "reduced_formula": "K2CO3",
+      "train_reaction_frequency": 1000
+    },
+    {
+      "index": 31,
+      "composition_key": "Sb:1",
+      "reduced_formula": "Sb",
+      "train_reaction_frequency": 970
+    },
+    {
+      "index": 32,
+      "composition_key": "B:1",
+      "reduced_formula": "B",
+      "train_reaction_frequency": 967
+    },
+    {
+      "index": 33,
+      "composition_key": "Ge:1",
+      "reduced_formula": "Ge",
+      "train_reaction_frequency": 958
+    },
+    {
+      "index": 34,
+      "composition_key": "Mn:1",
+      "reduced_formula": "Mn",
+      "train_reaction_frequency": 954
+    },
+    {
+      "index": 35,
+      "composition_key": "Se:1",
+      "reduced_formula": "Se",
+      "train_reaction_frequency": 888
+    },
+    {
+      "index": 36,
+      "composition_key": "Mg:1",
+      "reduced_formula": "Mg",
+      "train_reaction_frequency": 866
+    },
+    {
+      "index": 37,
+      "composition_key": "S:1",
+      "reduced_formula": "S",
+      "train_reaction_frequency": 839
+    },
+    {
+      "index": 38,
+      "composition_key": "Gd:2|O:3",
+      "reduced_formula": "Gd2O3",
+      "train_reaction_frequency": 832
+    },
+    {
+      "index": 39,
+      "composition_key": "O:1|Pb:1",
+      "reduced_formula": "PbO",
+      "train_reaction_frequency": 831
+    },
+    {
+      "index": 40,
+      "composition_key": "O:5|Ta:2",
+      "reduced_formula": "Ta2O5",
+      "train_reaction_frequency": 831
+    },
+    {
+      "index": 41,
+      "composition_key": "C:1",
+      "reduced_formula": "C",
+      "train_reaction_frequency": 809
+    },
+    {
+      "index": 42,
+      "composition_key": "Ni:1|O:1",
+      "reduced_formula": "NiO",
+      "train_reaction_frequency": 796
+    },
+    {
+      "index": 43,
+      "composition_key": "O:5|V:2",
+      "reduced_formula": "V2O5",
+      "train_reaction_frequency": 795
+    },
+    {
+      "index": 44,
+      "composition_key": "O:3|W:1",
+      "reduced_formula": "WO3",
+      "train_reaction_frequency": 788
+    },
+    {
+      "index": 45,
+      "composition_key": "Mo:1|O:3",
+      "reduced_formula": "MoO3",
+      "train_reaction_frequency": 781
+    },
+    {
+      "index": 46,
+      "composition_key": "Nd:2|O:3",
+      "reduced_formula": "Nd2O3",
+      "train_reaction_frequency": 774
+    },
+    {
+      "index": 47,
+      "composition_key": "Co:3|O:4",
+      "reduced_formula": "Co3O4",
+      "train_reaction_frequency": 765
+    },
+    {
+      "index": 48,
+      "composition_key": "C:1|Mn:1|O:3",
+      "reduced_formula": "MnCO3",
+      "train_reaction_frequency": 725
+    },
+    {
+      "index": 49,
+      "composition_key": "O:3|Sm:2",
+      "reduced_formula": "Sm2O3",
+      "train_reaction_frequency": 694
+    },
+    {
+      "index": 50,
+      "composition_key": "Ga:2|O:3",
+      "reduced_formula": "Ga2O3",
+      "train_reaction_frequency": 690
+    },
+    {
+      "index": 51,
+      "composition_key": "Te:1",
+      "reduced_formula": "Te",
+      "train_reaction_frequency": 686
+    },
+    {
+      "index": 52,
+      "composition_key": "Zr:1",
+      "reduced_formula": "Zr",
+      "train_reaction_frequency": 678
+    },
+    {
+      "index": 53,
+      "composition_key": "Ga:1",
+      "reduced_formula": "Ga",
+      "train_reaction_frequency": 646
+    },
+    {
+      "index": 54,
+      "composition_key": "Cr:2|O:3",
+      "reduced_formula": "Cr2O3",
+      "train_reaction_frequency": 623
+    },
+    {
+      "index": 55,
+      "composition_key": "Dy:2|O:3",
+      "reduced_formula": "Dy2O3",
+      "train_reaction_frequency": 618
+    },
+    {
+      "index": 56,
+      "composition_key": "Cr:1",
+      "reduced_formula": "Cr",
+      "train_reaction_frequency": 592
+    },
+    {
+      "index": 57,
+      "composition_key": "O:7|Tb:4",
+      "reduced_formula": "Tb4O7",
+      "train_reaction_frequency": 589
+    },
+    {
+      "index": 58,
+      "composition_key": "O:3|Yb:2",
+      "reduced_formula": "Yb2O3",
+      "train_reaction_frequency": 581
+    },
+    {
+      "index": 59,
+      "composition_key": "La:1",
+      "reduced_formula": "La",
+      "train_reaction_frequency": 570
+    },
+    {
+      "index": 60,
+      "composition_key": "Nb:1",
+      "reduced_formula": "Nb",
+      "train_reaction_frequency": 557
+    },
+    {
+      "index": 61,
+      "composition_key": "B:2|O:3",
+      "reduced_formula": "B2O3",
+      "train_reaction_frequency": 553
+    },
+    {
+      "index": 62,
+      "composition_key": "H:9|N:2|O:4|P:1",
+      "reduced_formula": "PH9N2O4",
+      "train_reaction_frequency": 553
+    },
+    {
+      "index": 63,
+      "composition_key": "O:2|Sn:1",
+      "reduced_formula": "SnO2",
+      "train_reaction_frequency": 526
+    },
+    {
+      "index": 64,
+      "composition_key": "Bi:1",
+      "reduced_formula": "Bi",
+      "train_reaction_frequency": 522
+    },
+    {
+      "index": 65,
+      "composition_key": "Ce:1",
+      "reduced_formula": "Ce",
+      "train_reaction_frequency": 522
+    },
+    {
+      "index": 66,
+      "composition_key": "Ca:1|O:1",
+      "reduced_formula": "CaO",
+      "train_reaction_frequency": 510
+    },
+    {
+      "index": 67,
+      "composition_key": "Ge:1|O:2",
+      "reduced_formula": "GeO2",
+      "train_reaction_frequency": 508
+    },
+    {
+      "index": 68,
+      "composition_key": "In:1",
+      "reduced_formula": "In",
+      "train_reaction_frequency": 484
+    },
+    {
+      "index": 69,
+      "composition_key": "Mn:2|O:3",
+      "reduced_formula": "Mn2O3",
+      "train_reaction_frequency": 471
+    },
+    {
+      "index": 70,
+      "composition_key": "Zn:1",
+      "reduced_formula": "Zn",
+      "train_reaction_frequency": 468
+    },
+    {
+      "index": 71,
+      "composition_key": "Pd:1",
+      "reduced_formula": "Pd",
+      "train_reaction_frequency": 458
+    },
+    {
+      "index": 72,
+      "composition_key": "O:11|Pr:6",
+      "reduced_formula": "Pr6O11",
+      "train_reaction_frequency": 456
+    },
+    {
+      "index": 73,
+      "composition_key": "Ag:1",
+      "reduced_formula": "Ag",
+      "train_reaction_frequency": 449
+    },
+    {
+      "index": 74,
+      "composition_key": "Er:2|O:3",
+      "reduced_formula": "Er2O3",
+      "train_reaction_frequency": 443
+    },
+    {
+      "index": 75,
+      "composition_key": "P:1",
+      "reduced_formula": "P",
+      "train_reaction_frequency": 442
+    },
+    {
+      "index": 76,
+      "composition_key": "Gd:1",
+      "reduced_formula": "Gd",
+      "train_reaction_frequency": 423
+    },
+    {
+      "index": 77,
+      "composition_key": "Mo:1",
+      "reduced_formula": "Mo",
+      "train_reaction_frequency": 409
+    },
+    {
+      "index": 78,
+      "composition_key": "As:1",
+      "reduced_formula": "As",
+      "train_reaction_frequency": 372
+    },
+    {
+      "index": 79,
+      "composition_key": "Y:1",
+      "reduced_formula": "Y",
+      "train_reaction_frequency": 370
+    },
+    {
+      "index": 80,
+      "composition_key": "In:2|O:3",
+      "reduced_formula": "In2O3",
+      "train_reaction_frequency": 367
+    },
+    {
+      "index": 81,
+      "composition_key": "N:4|Si:3",
+      "reduced_formula": "Si3N4",
+      "train_reaction_frequency": 351
+    },
+    {
+      "index": 82,
+      "composition_key": "O:3|Sb:2",
+      "reduced_formula": "Sb2O3",
+      "train_reaction_frequency": 350
+    },
+    {
+      "index": 83,
+      "composition_key": "O:2|Te:1",
+      "reduced_formula": "TeO2",
+      "train_reaction_frequency": 349
+    },
+    {
+      "index": 84,
+      "composition_key": "O:3|Sc:2",
+      "reduced_formula": "Sc2O3",
+      "train_reaction_frequency": 349
+    },
+    {
+      "index": 85,
+      "composition_key": "Co:1|O:1",
+      "reduced_formula": "CoO",
+      "train_reaction_frequency": 339
+    },
+    {
+      "index": 86,
+      "composition_key": "Nd:1",
+      "reduced_formula": "Nd",
+      "train_reaction_frequency": 335
+    },
+    {
+      "index": 87,
+      "composition_key": "Ba:1",
+      "reduced_formula": "Ba",
+      "train_reaction_frequency": 333
+    },
+    {
+      "index": 88,
+      "composition_key": "Mn:1|O:1",
+      "reduced_formula": "MnO",
+      "train_reaction_frequency": 330
+    },
+    {
+      "index": 89,
+      "composition_key": "Lu:2|O:3",
+      "reduced_formula": "Lu2O3",
+      "train_reaction_frequency": 327
+    },
+    {
+      "index": 90,
+      "composition_key": "V:1",
+      "reduced_formula": "V",
+      "train_reaction_frequency": 311
+    },
+    {
+      "index": 91,
+      "composition_key": "Pt:1",
+      "reduced_formula": "Pt",
+      "train_reaction_frequency": 299
+    },
+    {
+      "index": 92,
+      "composition_key": "Dy:1",
+      "reduced_formula": "Dy",
+      "train_reaction_frequency": 298
+    },
+    {
+      "index": 93,
+      "composition_key": "O:2|Ru:1",
+      "reduced_formula": "RuO2",
+      "train_reaction_frequency": 298
+    },
+    {
+      "index": 94,
+      "composition_key": "O:1|Sr:1",
+      "reduced_formula": "SrO",
+      "train_reaction_frequency": 289
+    },
+    {
+      "index": 95,
+      "composition_key": "Ho:2|O:3",
+      "reduced_formula": "Ho2O3",
+      "train_reaction_frequency": 269
+    },
+    {
+      "index": 96,
+      "composition_key": "H:3|Li:1|O:2",
+      "reduced_formula": "LiH3O2",
+      "train_reaction_frequency": 266
+    },
+    {
+      "index": 97,
+      "composition_key": "Tb:1",
+      "reduced_formula": "Tb",
+      "train_reaction_frequency": 263
+    },
+    {
+      "index": 98,
+      "composition_key": "Pr:1",
+      "reduced_formula": "Pr",
+      "train_reaction_frequency": 256
+    },
+    {
+      "index": 99,
+      "composition_key": "Rh:1",
+      "reduced_formula": "Rh",
+      "train_reaction_frequency": 250
+    },
+    {
+      "index": 100,
+      "composition_key": "Cl:1|Na:1",
+      "reduced_formula": "NaCl",
+      "train_reaction_frequency": 245
+    },
+    {
+      "index": 101,
+      "composition_key": "F:1|Na:1",
+      "reduced_formula": "NaF",
+      "train_reaction_frequency": 234
+    },
+    {
+      "index": 102,
+      "composition_key": "Ru:1",
+      "reduced_formula": "Ru",
+      "train_reaction_frequency": 232
+    },
+    {
+      "index": 103,
+      "composition_key": "Co:2|O:3",
+      "reduced_formula": "Co2O3",
+      "train_reaction_frequency": 231
+    },
+    {
+      "index": 104,
+      "composition_key": "F:1|Li:1",
+      "reduced_formula": "LiF",
+      "train_reaction_frequency": 231
+    },
+    {
+      "index": 105,
+      "composition_key": "Sm:1",
+      "reduced_formula": "Sm",
+      "train_reaction_frequency": 221
+    },
+    {
+      "index": 106,
+      "composition_key": "Er:1",
+      "reduced_formula": "Er",
+      "train_reaction_frequency": 219
+    },
+    {
+      "index": 107,
+      "composition_key": "Ir:1",
+      "reduced_formula": "Ir",
+      "train_reaction_frequency": 210
+    },
+    {
+      "index": 108,
+      "composition_key": "Ba:1|O:1",
+      "reduced_formula": "BaO",
+      "train_reaction_frequency": 209
+    },
+    {
+      "index": 109,
+      "composition_key": "Ca:1",
+      "reduced_formula": "Ca",
+      "train_reaction_frequency": 209
+    },
+    {
+      "index": 110,
+      "composition_key": "Ta:1",
+      "reduced_formula": "Ta",
+      "train_reaction_frequency": 209
+    },
+    {
+      "index": 111,
+      "composition_key": "Ba:1|F:2",
+      "reduced_formula": "BaF2",
+      "train_reaction_frequency": 206
+    },
+    {
+      "index": 112,
+      "composition_key": "H:4|N:1|O:3|V:1",
+      "reduced_formula": "VH4NO3",
+      "train_reaction_frequency": 202
+    },
+    {
+      "index": 113,
+      "composition_key": "O:3|Tm:2",
+      "reduced_formula": "Tm2O3",
+      "train_reaction_frequency": 202
+    },
+    {
+      "index": 114,
+      "composition_key": "Cl:1|K:1",
+      "reduced_formula": "KCl",
+      "train_reaction_frequency": 201
+    },
+    {
+      "index": 115,
+      "composition_key": "Ho:1",
+      "reduced_formula": "Ho",
+      "train_reaction_frequency": 192
+    },
+    {
+      "index": 116,
+      "composition_key": "Yb:1",
+      "reduced_formula": "Yb",
+      "train_reaction_frequency": 188
+    },
+    {
+      "index": 117,
+      "composition_key": "Pb:1",
+      "reduced_formula": "Pb",
+      "train_reaction_frequency": 185
+    },
+    {
+      "index": 118,
+      "composition_key": "W:1",
+      "reduced_formula": "W",
+      "train_reaction_frequency": 180
+    },
+    {
+      "index": 119,
+      "composition_key": "Al:1|N:1",
+      "reduced_formula": "AlN",
+      "train_reaction_frequency": 174
+    },
+    {
+      "index": 120,
+      "composition_key": "C:1|Mg:1|O:3",
+      "reduced_formula": "MgCO3",
+      "train_reaction_frequency": 171
+    },
+    {
+      "index": 121,
+      "composition_key": "H:1|Li:1|O:1",
+      "reduced_formula": "LiHO",
+      "train_reaction_frequency": 171
+    },
+    {
+      "index": 122,
+      "composition_key": "Ca:1|F:2",
+      "reduced_formula": "CaF2",
+      "train_reaction_frequency": 169
+    },
+    {
+      "index": 123,
+      "composition_key": "Au:1",
+      "reduced_formula": "Au",
+      "train_reaction_frequency": 167
+    },
+    {
+      "index": 124,
+      "composition_key": "Al:1|H:3|O:3",
+      "reduced_formula": "AlH3O3",
+      "train_reaction_frequency": 164
+    },
+    {
+      "index": 125,
+      "composition_key": "Cd:1|O:1",
+      "reduced_formula": "CdO",
+      "train_reaction_frequency": 163
+    },
+    {
+      "index": 126,
+      "composition_key": "Eu:1",
+      "reduced_formula": "Eu",
+      "train_reaction_frequency": 157
+    },
+    {
+      "index": 127,
+      "composition_key": "C:2|Fe:1|H:4|O:6",
+      "reduced_formula": "FeH4C2O6",
+      "train_reaction_frequency": 156
+    },
+    {
+      "index": 128,
+      "composition_key": "Li:1",
+      "reduced_formula": "Li",
+      "train_reaction_frequency": 156
+    },
+    {
+      "index": 129,
+      "composition_key": "Sr:1",
+      "reduced_formula": "Sr",
+      "train_reaction_frequency": 155
+    },
+    {
+      "index": 130,
+      "composition_key": "Cd:1",
+      "reduced_formula": "Cd",
+      "train_reaction_frequency": 154
+    },
+    {
+      "index": 131,
+      "composition_key": "Li:2|O:1",
+      "reduced_formula": "Li2O",
+      "train_reaction_frequency": 152
+    },
+    {
+      "index": 132,
+      "composition_key": "N:2|O:6|Sr:1",
+      "reduced_formula": "SrN2O6",
+      "train_reaction_frequency": 150
+    },
+    {
+      "index": 133,
+      "composition_key": "Mn:3|O:4",
+      "reduced_formula": "Mn3O4",
+      "train_reaction_frequency": 148
+    },
+    {
+      "index": 134,
+      "composition_key": "Ba:1|O:3|Ti:1",
+      "reduced_formula": "BaTiO3",
+      "train_reaction_frequency": 146
+    },
+    {
+      "index": 135,
+      "composition_key": "C:1|Cs:2|O:3",
+      "reduced_formula": "Cs2CO3",
+      "train_reaction_frequency": 144
+    },
+    {
+      "index": 136,
+      "composition_key": "O:3|Pr:2",
+      "reduced_formula": "Pr2O3",
+      "train_reaction_frequency": 142
+    },
+    {
+      "index": 137,
+      "composition_key": "Hf:1",
+      "reduced_formula": "Hf",
+      "train_reaction_frequency": 133
+    },
+    {
+      "index": 138,
+      "composition_key": "H:1|Na:1|O:1",
+      "reduced_formula": "NaHO",
+      "train_reaction_frequency": 132
+    },
+    {
+      "index": 139,
+      "composition_key": "O:5|Sb:2",
+      "reduced_formula": "Sb2O5",
+      "train_reaction_frequency": 131
+    },
+    {
+      "index": 140,
+      "composition_key": "U:1",
+      "reduced_formula": "U",
+      "train_reaction_frequency": 131
+    },
+    {
+      "index": 141,
+      "composition_key": "O:1",
+      "reduced_formula": "O",
+      "train_reaction_frequency": 130
+    },
+    {
+      "index": 142,
+      "composition_key": "Li:1|N:1|O:3",
+      "reduced_formula": "LiNO3",
+      "train_reaction_frequency": 129
+    },
+    {
+      "index": 143,
+      "composition_key": "Na:1",
+      "reduced_formula": "Na",
+      "train_reaction_frequency": 128
+    },
+    {
+      "index": 144,
+      "composition_key": "C:1|O:3|Rb:2",
+      "reduced_formula": "Rb2CO3",
+      "train_reaction_frequency": 127
+    },
+    {
+      "index": 145,
+      "composition_key": "C:4|H:12|Mg:5|O:19",
+      "reduced_formula": "Mg5H12C4O19",
+      "train_reaction_frequency": 120
+    },
+    {
+      "index": 146,
+      "composition_key": "Hf:1|O:2",
+      "reduced_formula": "HfO2",
+      "train_reaction_frequency": 120
+    },
+    {
+      "index": 147,
+      "composition_key": "F:1|K:1",
+      "reduced_formula": "KF",
+      "train_reaction_frequency": 117
+    },
+    {
+      "index": 148,
+      "composition_key": "O:5|P:2",
+      "reduced_formula": "P2O5",
+      "train_reaction_frequency": 110
+    },
+    {
+      "index": 149,
+      "composition_key": "Ag:2|O:1",
+      "reduced_formula": "Ag2O",
+      "train_reaction_frequency": 109
+    }
+  ]
+}
