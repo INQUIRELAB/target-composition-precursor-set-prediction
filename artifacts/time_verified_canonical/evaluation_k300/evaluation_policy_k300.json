@@ -1,0 +1,186 @@
+{
+  "policy_version": 2,
+  "frozen_utc": "2026-11-02T11:05:32.738+00:00",
+  "corrected_utc": "2026-11-02T11:05:45.236+00:00",
+  "supersedes": {
+    "policy_version": 1,
+    "sha256": "3d82d428c994ae94781bd44f8d2bd1c92e23d35987ede230c5e474fa5441f86e",
+    "archived_copy": "artifacts/time_verified_canonical/evaluation_k300/superseded/evaluation_policy_k300_v1.json",
+    "reason": "version 1 assigned zero exact-match credit to every reference containing a K=300 OOV precursor for every method, which turned a model-capacity limit into a scoring rule and denied open-vocabulary methods credit for correct predictions"
+  },
+  "vocabulary": {
+    "k": 300,
+    "path": "artifacts/time_verified_canonical/vocabulary/labels_k300.json",
+    "sha256": "160509afbddcfdc4286f45045d41836861c85ca3116627b8c30fe392f33baa65",
+    "fitted_on": "train only",
+    "ranking_rule": "descending training-reaction frequency (each composition key counted once per reaction), ties broken by ascending lexicographic composition key",
+    "cut_frequency": 30,
+    "tie_break_decides_membership": false,
+    "train_occurrence_coverage": 0.9144898396426983
+  },
+  "splits": {
+    "train": {
+      "path": "artifacts/time_verified_canonical/train.parquet",
+      "sha256": "dd4ecc9a959050aa6ef86563b547f9bf00ac4dfa259bcd2ae3e8173d5bdef37a",
+      "reactions": 38265
+    },
+    "validation": {
+      "path": "artifacts/time_verified_canonical/validation.parquet",
+      "sha256": "4be2942393a4b0619e2e4cb5950a96fad0844a75ed825a009157ab1a9a7dc9c7",
+      "reactions": 2257
+    },
+    "test": {
+      "path": "artifacts/time_verified_canonical/test.parquet",
+      "sha256": "e30327db79edfd229e7d5d5df3af1fe5eb372a6d690d60c40a17d90bafe1f2b2",
+      "reactions": 6068
+    }
+  },
+  "primary_evaluation": {
+    "cohort": "all test reactions",
+    "split": "test",
+    "path": "artifacts/time_verified_canonical/test.parquet",
+    "sha256": "e30327db79edfd229e7d5d5df3af1fe5eb372a6d690d60c40a17d90bafe1f2b2",
+    "n": 6068,
+    "exclusions": "none; every test reaction stays in the denominator"
+  },
+  "scoring_rule": {
+    "metric": "exact canonical precursor-set match",
+    "output_space": "native; every method is scored on the precursor sets it actually emits, with no vocabulary filtering of predictions or references",
+    "canonicalization": "each predicted formula is mapped to its composition key with research_strengthening/scripts/formula_classifier.py, the canonicalizer used to build the splits; a formula is canonical when the classifier accepts it as a valid inorganic composition or when it is verbatim the classifier's own reduced formula of its parsed composition (the form stored in the split files); sets are compared as sets of composition keys, independent of order and formula notation",
+    "prediction_formats": "canonical composition keys (e.g. labels emitted by K=300-restricted models) or formula strings canonicalized as above",
+    "credit_correct_match": 1,
+    "credit_incorrect_match": 0,
+    "uncanonicalizable_prediction": "a prediction containing a formula that is not a valid inorganic composition cannot equal any reference and receives 0",
+    "abstention": "a missing prediction receives 0 and the reaction stays in the denominator",
+    "oov_reference_handling": "none; references with K=300 OOV precursors are scored like every other reference",
+    "denominator": "all 6,068 test reactions",
+    "implementation": "research_strengthening/scripts/canonical_set_scoring.py",
+    "unit_tests": "research_strengthening/tests/test_k300_native_scoring.py"
+  },
+  "model_capacity_ceilings": {
+    "k300_restricted_models": {
+      "max_primary_exact_match": 0.7931773236651285,
+      "reason": "1,255 of 6,068 test references contain a precursor a K=300-restricted model cannot emit, so those cases are failures by construction; this is a model-capacity ceiling, not a scoring rule"
+    },
+    "open_vocabulary_methods": {
+      "max_primary_exact_match": 1.0,
+      "reason": "may receive credit on OOV-reference cases by predicting the complete canonical set"
+    },
+    "empirical_oracle_check": {
+      "open_vocabulary_oracle": {
+        "n": 6068,
+        "correct": 6068,
+        "exact_match": 1.0,
+        "fully_iv_n": 4813,
+        "fully_iv_correct": 4813,
+        "oov_reference_n": 1255,
+        "oov_reference_correct": 1255
+      },
+      "k300_restricted_oracle": {
+        "n": 6068,
+        "correct": 4813,
+        "exact_match": 0.7931773236651285,
+        "fully_iv_n": 4813,
+        "fully_iv_correct": 4813,
+        "oov_reference_n": 1255,
+        "oov_reference_correct": 0
+      }
+    }
+  },
+  "secondary_analysis": {
+    "name": "Fully-IV K=300 matched-support analysis",
+    "definition": "test reactions whose every reference precursor is in the frozen K=300 vocabulary (test N=4,813; validation N=1,764)",
+    "role": "secondary; compares methods on references every method can represent, scored with the same native-output-space rule; never replaces the primary cohort",
+    "cohorts": {
+      "validation": {
+        "fully_iv": {
+          "path": "artifacts/time_verified_canonical/evaluation_k300/validation_fully_iv_k300.parquet",
+          "rows": 1764,
+          "sha256": "2acb89fa29b2b91ca6fe83247fc141e406dad35ee74fa25b1cefc497d203be94"
+        },
+        "oov": {
+          "path": "artifacts/time_verified_canonical/evaluation_k300/validation_oov_k300.parquet",
+          "rows": 493,
+          "sha256": "09a79684a4f92f055220f5d68a85f7187f1bd631148465e018b64be2e4ada507"
+        }
+      },
+      "test": {
+        "fully_iv": {
+          "path": "artifacts/time_verified_canonical/evaluation_k300/test_fully_iv_k300.parquet",
+          "rows": 4813,
+          "sha256": "6422c08363bedd94f66553f40b1f29fefc295e62c25d5886c8e2f77209fc2ff0"
+        },
+        "oov": {
+          "path": "artifacts/time_verified_canonical/evaluation_k300/test_oov_k300.parquet",
+          "rows": 1255,
+          "sha256": "743edf7dd40b892f711897b7e49bd1adec6d76490e2dac991ed322cefe351787"
+        }
+      }
+    }
+  },
+  "sequence_limits": {
+    "max_precursor_tokens": 13,
+    "special_tokens": [
+      "SOS",
+      "EOS"
+    ],
+    "max_sequence_length_including_sos_eos": 15,
+    "truncation": "none; every reaction in every split fits within the limit",
+    "observed_max_precursor_tokens": {
+      "train": 13,
+      "validation": 11,
+      "test": 12
+    }
+  },
+  "coverage_k300": {
+    "train": {
+      "reactions": 38265,
+      "precursor_occurrences": 121354,
+      "occurrence_coverage": 0.9144898396426983,
+      "fully_iv_reactions": 30239,
+      "fully_iv_fraction": 0.7902521886841761,
+      "reactions_with_oov": 8026,
+      "oov_per_reaction_histogram": {
+        "0": 30239,
+        "1": 6020,
+        "2": 1703,
+        "3": 265,
+        "4": 35,
+        "5": 2,
+        "6": 1
+      }
+    },
+    "validation": {
+      "reactions": 2257,
+      "precursor_occurrences": 8000,
+      "occurrence_coverage": 0.917875,
+      "fully_iv_reactions": 1764,
+      "fully_iv_fraction": 0.7815684536996013,
+      "reactions_with_oov": 493,
+      "oov_per_reaction_histogram": {
+        "0": 1764,
+        "1": 358,
+        "2": 109,
+        "3": 23,
+        "4": 3
+      }
+    },
+    "test": {
+      "reactions": 6068,
+      "precursor_occurrences": 22027,
+      "occurrence_coverage": 0.9235483724519907,
+      "fully_iv_reactions": 4813,
+      "fully_iv_fraction": 0.7931773236651285,
+      "reactions_with_oov": 1255,
+      "oov_per_reaction_histogram": {
+        "0": 4813,
+        "1": 917,
+        "2": 276,
+        "3": 43,
+        "4": 12,
+        "5": 6,
+        "8": 1
+      }
+    }
+  }
+}
