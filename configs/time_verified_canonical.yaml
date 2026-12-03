@@ -1,0 +1,188 @@
+# Canonical K=300 target-composition generator on the Crossref-verified split.
+#
+# Every path is relative to this package root and must resolve under
+# artifacts/time_verified_canonical/ (inputs) or outputs/ (run artifacts).
+name: time_verified_canonical
+
+frozen_manifests:
+  split:
+    path: artifacts/time_verified_canonical/split_manifest.json
+    sha256: c533e76febfd5a9bdd15ea3bc874c6be83a5b09a81ad554594d70acf40b82b11
+  generator_cohort:
+    path: artifacts/time_verified_canonical/modeling_k300/generator_cohort_manifest.json
+    sha256: 1748154095a3976231076c7b8873368f77e54298be638c8db871988e12befbca
+  evaluation_policy:
+    path: artifacts/time_verified_canonical/evaluation_k300/evaluation_policy_k300.json
+    sha256: 9e98fa24f0ec1d80dde6998f143f99a2a73bb1a1c265a82a7cd5efa9a4758898
+  features:
+    path: artifacts/time_verified_canonical/features_k300/feature_manifest.json
+    sha256: 6e0d8fcb759cd024b18d19cca07ea5b4c97644939e0f8e3ff10f60a7d653c424
+
+vocabulary:
+  path: artifacts/time_verified_canonical/vocabulary/labels_k300.json
+  sha256: 160509afbddcfdc4286f45045d41836861c85ca3116627b8c30fe392f33baa65
+  k: 300
+
+expected:
+  evaluation_policy_version: 2
+  primary_test_rows: 6068
+  test_fully_iv_k300_rows: 4813
+  test_oov_k300_rows: 1255
+  validation_fully_iv_k300_rows: 1764
+  feature_dim: 264
+
+# Splits a training process may open. Rows are the frozen Fully-IV K=300 cohorts.
+training_splits:
+  train:
+    cohort: artifacts/time_verified_canonical/modeling_k300/generator_train.parquet
+    features: artifacts/time_verified_canonical/features_k300/train_target_features.npy
+    reaction_ids: artifacts/time_verified_canonical/features_k300/train_reaction_ids.npy
+    rows: 30239
+  validation:
+    cohort: artifacts/time_verified_canonical/modeling_k300/generator_validation.parquet
+    features: artifacts/time_verified_canonical/features_k300/validation_target_features.npy
+    reaction_ids: artifacts/time_verified_canonical/features_k300/validation_reaction_ids.npy
+    rows: 1764
+
+# Files a training or validation process must never open. Preflight verification
+# reads only their hashes and headers, in a separate process.
+test_artifacts:
+  - artifacts/time_verified_canonical/test.parquet
+  - artifacts/time_verified_canonical/features_k300/test_target_features.npy
+  - artifacts/time_verified_canonical/features_k300/test_reaction_ids.npy
+  - artifacts/time_verified_canonical/evaluation_k300/test_fully_iv_k300.parquet
+  - artifacts/time_verified_canonical/evaluation_k300/test_oov_k300.parquet
+
+sequence:
+  # Token ids follow the 300 frozen labels in this order: PAD, SOS, EOS.
+  special_token_order: [PAD, SOS, EOS]
+  max_total_length: 15
+
+# Every training value below is explicit. The loader rejects missing or unexpected keys,
+# wrong types and unsupported choices, so nothing is inherited from a library default.
+# Changing any value (or any training code) changes the resolved-protocol sha256, and
+# the trainer refuses to run against a protocol that does not match the frozen one.
+protocol:
+  version: 1
+
+model:
+  d_model: 768
+  nhead: 12
+  num_encoder_layers: 6
+  num_decoder_layers: 6
+  dim_feedforward: 3072
+  # Applied to attention weights, feed-forward and residual paths in every layer and to
+  # the positional encoding.
+  dropout: 0.3
+  activation: relu
+  norm_first: false        # post-LayerNorm layers
+  layer_norm_eps: 1.0e-5
+
+# Every parameter is drawn independently from a dedicated generator, so the 6 encoder
+# and 6 decoder layers do not start as copies of one another.
+initialization:
+  matrix_weights: xavier_uniform   # all 2-D weights except the token embedding
+  matrix_gain: 1.0
+  biases: zeros
+  embedding: normal
+  embedding_std: 0.036084391824351615   # d_model ** -0.5; embeddings are scaled by sqrt(d_model)
+  pad_embedding_row: zeros
+  layer_norm_weight: ones
+  layer_norm_bias: zeros
+
+loss:
+  # Focal token loss averaged over non-PAD target positions; gamma 0 is cross-entropy.
+  focal_gamma: 2.0
+  class_weighting: none
+  normalization: mean_over_non_pad_target_tokens
+
+optimizer:
+  name: AdamW
+  lr: 3.0e-5
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.01
+  weight_decay_scope: all_parameters
+  amsgrad: false
+  implementation: foreach
+
+batching:
+  train_batch_size: 32
+  validation_batch_size: 32
+  gradient_accumulation_steps: 1
+  shuffle_train: true
+  drop_last: false
+  num_workers: 0
+
+gradient_clipping:
+  max_norm: 1.0
+  norm_type: 2.0
+  error_if_nonfinite: true
+  implementation: foreach
+
+scheduler:
+  name: ReduceLROnPlateau
+  monitor: validation_loss
+  mode: min
+  factor: 0.5
+  patience: 5
+  threshold: 1.0e-4
+  threshold_mode: abs      # same improvement rule as early stopping and checkpoint selection
+  cooldown: 0
+  min_lr: 1.0e-7
+  eps: 1.0e-8
+  step_frequency: epoch
+  warmup: none
+
+stopping:
+  max_epochs: 120
+  metric: validation_loss
+  mode: min
+  patience: 15
+  min_delta: 1.0e-4
+  min_delta_mode: abs
+
+checkpoint:
+  selection_metric: validation_loss
+  selection_rule: earliest_epoch_improving_running_best_by_min_delta
+  resume_state_frequency: epoch
+
+determinism:
+  cublas_workspace_config: ":4096:8"
+  use_deterministic_algorithms: true
+  cudnn_benchmark: false
+  cudnn_deterministic: true
+  allow_tf32: false
+  float32_matmul_precision: highest
+  mixed_precision: none
+
+rng:
+  seed_derivation: numpy_seed_sequence
+  # Independent generators per purpose, each derived from (run seed, stream id).
+  streams:
+    initialization: 1
+    dropout: 2
+    train_shuffle: 3
+
+# Paper-training runtime (recorded for reference). Mismatches are logged, not refused.
+environment:
+  python_prefix: venv
+  python: 3.13.9
+  torch: 2.8.0+cu128
+  cuda: "12.8"
+  cudnn: 91002
+  numpy: 2.2.6
+  pandas: 2.3.3
+  pyarrow: 22.0.0
+  device_name: NVIDIA GeForce RTX 5090
+
+seeds: [0, 42, 123, 456, 789]
+
+smoke:
+  seed: 0
+  train_rows: 64
+  validation_rows: 32
+  batch_size: 16
+  epochs: 2
+
+output_root: outputs/target_composition_k300

@@ -1,0 +1,8 @@
+# Core runtime for train + primary exact-match / Hit@k evaluation.
+# Install a CUDA build of torch that matches your driver, for example:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.2
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+PyYAML>=6
