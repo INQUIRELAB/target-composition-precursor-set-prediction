@@ -2,7 +2,7 @@
 """Verify the frozen time_verified_canonical artifacts before any generator training.
 
 Writes <output_root>/preflight/artifact_verification_config-<config sha256[:16]>.json
-(once per configuration; never overwritten) and exits non-zero if any check fails.
+(once per configuration; a PASSED record is never overwritten) and exits non-zero if any check fails.
 Test artifacts are checked by hash, parquet footer and .npy header only.
 """
 
@@ -31,9 +31,13 @@ def main() -> int:
     report = verify_frozen_artifacts(config)
 
     out = preflight_path(config)
-    if out.exists():
-        print(f"{rel(out)} already exists for this configuration; preflight records are never overwritten")
-        return 0 if json.loads(out.read_text()).get("status") == "PASSED" else 1
+    if out.exists() and json.loads(out.read_text()).get("status") == "PASSED":
+        # A PASSED record is pinned by the frozen protocol and is never overwritten,
+        # but artifacts damaged since then must still fail this run.
+        for failure in report.failures():
+            print(f"FAIL {failure['check']}: expected {failure['expected']!r}, observed {failure['observed']!r}")
+        print(f"{rel(out)} already exists for this configuration; PASSED preflight records are never overwritten")
+        return 0 if report.passed else 1
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "status": "PASSED" if report.passed else "FAILED",

@@ -305,7 +305,7 @@ def per_reaction_records(
 
 def mean_sd(values: list[float]) -> dict:
     if len(values) < 2:
-        raise TestEvaluationError("need at least two seeds for sample SD")
+        return {"mean": float(statistics.mean(values)), "sample_sd": None, "n_seeds": len(values), "values": values}
     return {
         "mean": float(statistics.mean(values)),
         "sample_sd": float(statistics.stdev(values)),
@@ -347,7 +347,7 @@ def aggregate_seed_metrics(seed_rows: list[dict], cohort_key: str) -> dict:
             name: {
                 "values": vals,
                 "mean": float(statistics.mean(vals)),
-                "sample_sd": float(statistics.stdev(vals)),
+                "sample_sd": float(statistics.stdev(vals)) if len(vals) > 1 else None,
             }
             for name, vals in counts.items()
         },
@@ -561,14 +561,15 @@ def _print_cohort(title: str, cohort_key: str, seed_rows: list[dict], aggregate:
             f"  seed {row['seed']}: greedy {g['correct']}/{g['n']} ({_pct(g['exact_match'])}); "
             f"beam_top1 {b['correct']}/{b['n']} ({_pct(b['exact_match'])}); {hits}"
         )
-    _log("  five-seed mean ± sample SD (percentages):")
+    _log("  mean ± sample SD over seeds (percentages):")
     for key, label in [
         ("greedy_exact_match", "greedy EM"),
         ("beam_top1_exact_match", "beam top-1 EM"),
         *((f"beam_hit_at_{k}", f"beam Hit@{k}") for k in HIT_KS),
     ]:
         stats = aggregate["percentages"][key]
-        _log(f"    {label}: {stats['mean']:.2f} ± {stats['sample_sd']:.2f}")
+        sd = "n/a" if stats["sample_sd"] is None else f"{stats['sample_sd']:.2f}"
+        _log(f"    {label}: {stats['mean']:.2f} ± {sd}")
 
 
 def main() -> int:

@@ -15,6 +15,7 @@ import json
 import math
 import os
 import platform
+import shlex
 import stat
 import sys
 from dataclasses import asdict
@@ -25,7 +26,7 @@ import pandas as pd
 import pyarrow
 import torch
 
-from .config import ROOT, CanonicalConfig, rel
+from .config import DEFAULT_CONFIG, ROOT, CanonicalConfig, rel
 from .data import expected_split_hashes
 from .model import ARCHITECTURE, TargetCompositionGenerator
 from .run_state import sha256_path
@@ -334,34 +335,35 @@ def seed_commands(config: CanonicalConfig, protocol_sha: str, assignment: dict[i
     env = (
         f"CUDA_DEVICE_ORDER=PCI_BUS_ID CUBLAS_WORKSPACE_CONFIG={config.determinism.cublas_workspace_config}"
     )
+    cfg = "" if config.source == Path(DEFAULT_CONFIG).resolve() else f" --config {shlex.quote(rel(config.source))}"
     lines = [
         "#!/usr/bin/env bash",
         f"# Frozen K=300 target-composition training protocol v{config.protocol_version}",
         f"# resolved_protocol.json sha256: {protocol_sha}",
         "#",
         "# Run each seed as its own process (in parallel or one after another). The physical GPU",
-        "# assignment below is an execution detail outside the protocol: any visible GPU whose",
-        "# Any CUDA GPU may be used; the device index is not part of the protocol.",
+        "# assignment below is an execution detail outside the protocol: any CUDA GPU may be used",
+        "# and the device index is not part of the protocol.",
         "# Do not run this file as a whole; copy individual lines.",
         "",
-        f"cd {ROOT}",
+        f"cd {shlex.quote(str(ROOT))}",
         "",
         "# Start (each refuses to run if the seed's run directory already exists):",
     ]
     for seed in config.seeds:
         lines.append(
-            f"{env} CUDA_VISIBLE_DEVICES={assignment[seed]} {INTERPRETER} {TRAIN_SCRIPT} --mode full --seed {seed} --gpu 0"
+            f"{env} CUDA_VISIBLE_DEVICES={assignment[seed]} {INTERPRETER} {TRAIN_SCRIPT} --mode full --seed {seed} --gpu 0{cfg}"
         )
     lines += ["", "# Resume after an interruption (continues from the last committed epoch):"]
     for seed in config.seeds:
         lines.append(
-            f"{env} CUDA_VISIBLE_DEVICES={assignment[seed]} {INTERPRETER} {TRAIN_SCRIPT} --mode resume --seed {seed} --gpu 0"
+            f"{env} CUDA_VISIBLE_DEVICES={assignment[seed]} {INTERPRETER} {TRAIN_SCRIPT} --mode resume --seed {seed} --gpu 0{cfg}"
         )
     lines += [
         "",
         "# Only after all five seeds are COMPLETED: verify and record checkpoint selection.",
         "# Test artifacts stay locked until this has succeeded.",
-        f"{INTERPRETER} {FINALIZE_SCRIPT}",
+        f"{INTERPRETER} {FINALIZE_SCRIPT}{cfg}",
         "",
     ]
     return "\n".join(lines)

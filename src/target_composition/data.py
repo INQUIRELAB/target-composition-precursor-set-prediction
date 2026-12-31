@@ -10,6 +10,8 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import zipfile
+from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -31,10 +33,41 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def read_bytes(path: Path) -> bytes:
-    if not Path(path).is_file():
+def archive_path(path: Path) -> Path:
+    """Sibling .zip that may hold an .npy artifact (e.g. train_target_features.zip)."""
+    return Path(path).with_suffix(".zip")
+
+
+@contextmanager
+def open_artifact(path: Path):
+    """Open a frozen artifact for binary reading.
+
+    An .npy artifact that is absent from disk is read in memory from the sibling .zip
+    holding a member of the same name. Callers hash the decompressed bytes, so the
+    frozen manifest digests apply unchanged.
+    """
+    path = Path(path)
+    if path.is_file():
+        with open(path, "rb") as handle:
+            yield handle
+        return
+    archive = archive_path(path)
+    if path.suffix != ".npy" or not archive.is_file():
         raise DataIntegrityError(f"missing artifact: {path}")
-    with open(path, "rb") as handle:
+    try:
+        bundle = zipfile.ZipFile(archive)
+    except zipfile.BadZipFile as exc:
+        raise DataIntegrityError(f"unreadable archive {archive}: {exc}") from exc
+    with bundle:
+        members = [n for n in bundle.namelist() if Path(n).name == path.name and "__MACOSX" not in n]
+        if len(members) != 1:
+            raise DataIntegrityError(f"{archive} must contain exactly one {path.name}")
+        with bundle.open(members[0]) as handle:
+            yield handle
+
+
+def read_bytes(path: Path) -> bytes:
+    with open_artifact(path) as handle:
         return handle.read()
 
 

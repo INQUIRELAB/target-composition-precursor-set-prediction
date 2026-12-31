@@ -8,13 +8,14 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 import sys
 from pathlib import Path
 
 import torch
 
 from .access_guard import ArtifactAccessMonitor
-from .config import ROOT, CanonicalConfig, rel
+from .config import DEFAULT_CONFIG, ROOT, CanonicalConfig, rel
 from .data import load_labels, load_split
 from .decoding import (
     DEFAULT_DECODING_RULES,
@@ -247,21 +248,27 @@ def resolve_evaluation_protocol(config: CanonicalConfig, rules: DecodingRules = 
     }
 
 
-def _commands_text(protocol_sha: str) -> str:
+def _commands_text(protocol_sha: str, config: CanonicalConfig | None = None) -> str:
+    cfg = ""
+    if config is not None and config.source != Path(DEFAULT_CONFIG).resolve():
+        cfg = f" --config {shlex.quote(rel(config.source))}"
     return f"""#!/usr/bin/env bash
 # Frozen K=300 target-composition evaluation protocol v{EVAL_PROTOCOL_VERSION}
 # resolved_evaluation_protocol.json sha256: {protocol_sha}
 #
-# Freeze (once) and preflight on validation. Do not open test artifacts here.
-# Test evaluation is a separate step after preflight PASSES.
+# Freeze (once) and preflight on validation without opening test artifacts.
+# Test evaluation is the separate last step, after preflight PASSES.
 
-cd {ROOT}
-
-CUDA_DEVICE_ORDER=PCI_BUS_ID CUBLAS_WORKSPACE_CONFIG=:4096:8 CUDA_VISIBLE_DEVICES=0 \\
-  python scripts/freeze_evaluation.py
+cd {shlex.quote(str(ROOT))}
 
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUBLAS_WORKSPACE_CONFIG=:4096:8 CUDA_VISIBLE_DEVICES=0 \\
-  python scripts/preflight_eval.py --gpu 0
+  python scripts/freeze_evaluation.py{cfg}
+
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUBLAS_WORKSPACE_CONFIG=:4096:8 CUDA_VISIBLE_DEVICES=0 \\
+  python scripts/preflight_eval.py --gpu 0{cfg}
+
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUBLAS_WORKSPACE_CONFIG=:4096:8 CUDA_VISIBLE_DEVICES=0 \\
+  python scripts/evaluate.py --gpu 0{cfg}
 """
 
 
@@ -285,7 +292,7 @@ def freeze_evaluation_protocol(
         return sha, False
     _atomic_readonly_write(path, data)
     _atomic_readonly_write(sha_path, f"{sha}  {path.name}\n".encode())
-    _atomic_readonly_write(evaluation_commands_path(config), _commands_text(sha).encode())
+    _atomic_readonly_write(evaluation_commands_path(config), _commands_text(sha, config).encode())
     return sha, True
 
 

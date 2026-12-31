@@ -53,7 +53,10 @@ class ArtifactAccessMonitor:
     """Context manager that forbids and records file opens."""
 
     def __init__(self, forbidden: Iterable[Path]):
-        self.forbidden = frozenset(os.path.realpath(str(p)) for p in forbidden)
+        paths = [Path(p) for p in forbidden]
+        # An .npy artifact may be shipped inside a sibling .zip (see data.open_artifact).
+        paths += [p.with_suffix(".zip") for p in paths if p.suffix == ".npy"]
+        self.forbidden = frozenset(os.path.realpath(str(p)) for p in paths)
         if not self.forbidden:
             raise ValueError("an access monitor needs at least one forbidden path")
         self.opened: set[str] = set()

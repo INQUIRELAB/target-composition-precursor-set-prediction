@@ -9,6 +9,7 @@ This process itself never opens a test artifact.
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -22,7 +23,9 @@ from src.target_composition.selection import SelectionIncomplete, finalize_selec
 
 
 def main() -> int:
-    config = load_config(DEFAULT_CONFIG)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    config = load_config(parser.parse_args().config)
     with ArtifactAccessMonitor(config.test_artifacts) as monitor:
         _, protocol_sha = verify_frozen_protocol(config)
         try:

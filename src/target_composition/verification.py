@@ -15,19 +15,19 @@ import numpy as np
 import pyarrow.parquet as pq
 
 from .config import ROOT, CanonicalConfig, rel
-from .data import load_manifest, read_pinned
+from .data import load_manifest, open_artifact, read_pinned
 
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
-    with open(path, "rb") as handle:
+    with open_artifact(path) as handle:
         for chunk in iter(lambda: handle.read(1 << 20), b""):
             digest.update(chunk)
     return digest.hexdigest()
 
 
 def npy_header(path: Path) -> tuple[list[int], str]:
-    with open(path, "rb") as handle:
+    with open_artifact(path) as handle:
         version = np.lib.format.read_magic(handle)
         if version == (1, 0):
             shape, _, dtype = np.lib.format.read_array_header_1_0(handle)

@@ -14,6 +14,7 @@ Does not run decoding or test evaluation.
 
 from __future__ import annotations
 
+import argparse
 import os
 import sys
 from pathlib import Path
@@ -33,7 +34,9 @@ from src.target_composition.evaluation import (  # noqa: E402
 
 
 def main() -> int:
-    config = load_config(DEFAULT_CONFIG)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    config = load_config(parser.parse_args().config)
     with ArtifactAccessMonitor(config.test_artifacts) as monitor:
         sha, written = freeze_evaluation_protocol(config, DEFAULT_DECODING_RULES)
     if monitor.violations:
