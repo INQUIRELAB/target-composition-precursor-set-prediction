@@ -6,3 +6,4 @@ numpy>=1.26
 pandas>=2.1
 pyarrow>=14
 PyYAML>=6
+pymatgen==2025.10.7
