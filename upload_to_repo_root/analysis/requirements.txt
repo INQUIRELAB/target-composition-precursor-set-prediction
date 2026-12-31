@@ -1,0 +1,3 @@
+# CPU-only dependencies for analysis/run_all.py (Python 3.11+)
+numpy>=1.26
+pyarrow>=14

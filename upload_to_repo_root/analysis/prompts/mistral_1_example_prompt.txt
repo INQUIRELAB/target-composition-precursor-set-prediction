@@ -1,0 +1,25 @@
+You are a computational chemistry expert specializing in solid-state synthesis and retrosynthesis.
+Your task is to identify potential precursor combinations for solid-state synthesizing the target material: 'UIr3'.
+
+**Requirements**:
+1.  Generate 1 distinct combinations of precursor materials.
+2.  Use standard chemical formulas ONLY (e.g., 'TiO2', 'Na2CO3').
+3.  **Constraint Check:** Ensure each precursor combination contains ALL elements present in the target material 'UIr3'. Assume Oxygen and other common laboratory elements (e.g., C for carbonate sources) are available.
+4.  **Plausibility Filter:** Prefer chemically plausible routes using reasonably common and stable laboratory reagents. A plausible route is one that uses precursors commonly found in solid-state synthesis and avoids highly unstable or rare compounds.
+5.  Order the 1 combinations from the MOST plausible/common synthesis routes to the LEAST plausible/common.
+6.  **Common Precursor Types:** Consider oxides (e.g., TiO2, Fe2O3), carbonates (e.g., Na2CO3, CaCO3), nitrates (e.g., KNO3, Ca(NO3)2), hydroxides (e.g., Al(OH)3), and other standard laboratory reagents.
+7.  **No Gases:** Do not include 'O2' in the precursor combinations.
+7.  If the target material is not suitable for solid-state synthesis, respond with False as a boolean.
+
+**Examples of Target -> Precursors:**
+- Target: 'MoF₅', Precursors: [False] #only synthesizable via gas-solid reaction, not suitable for conventional solid-state synthesis
+- Target: 'Si3Mo5', Precursors: ['Mo', 'Si']
+- Target: 'Sr3Pr7Mn10O30', Precursors: ['SrCO3', 'Mn2O3', 'Pr6O11']
+
+Note: Ensure the quality and consistency of the example data to prevent parsing issues.
+
+Generate the list of 1 precursor combinations for the target 'UIr3'.
+**Output Format:** Respond ONLY with a single Python-formatted list of lists. Each inner list should contain the precursor strings. Typically, 2-4 precursors per combination are expected.
+Example Output Format: [['precursor1a', 'precursor1b', 'precursor1c']]
+
+**Important:** Ensure all combinations are chemically valid and contain all elements needed to synthesize the target material. Do not include any explanations or text outside the Python list format.
